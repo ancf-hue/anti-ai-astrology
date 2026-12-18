@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>анти-ии астрология — звёздная карта неба и натальная карта</title>
+<meta name="description" content="бесплатный социальный офлайн-проект: интерактивная звёздная карта реального неба (128 звёзд, созвездия, эклиптика, планеты, горизонт) и натальная карта по открытым астрономическим формулам. с озвучкой системным голосом.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ancf-hue.github.io/anti-ai-astrology/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="анти-ии астрология — звёздная карта неба и натальная карта">
+<meta property="og:description" content="звёздная карта реального неба: созвездия, эклиптика, планеты, горизонт, время. натальная карта по формулам Мееуса и элементам JPL. офлайн, без нейросетей, с озвучкой.">
+<meta property="og:url" content="https://ancf-hue.github.io/anti-ai-astrology/">
+<meta property="og:image" content="https://ancf-hue.github.io/anti-ai-astrology/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="анти-ии астрология — звёздная карта неба">
+<meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="анти-ии астрология">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ancf-hue.github.io/anti-ai-astrology/og-image.png">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" id="appleIcon" href="favicon.ico">
+<link rel="manifest" id="manifestLink">
+<meta name="theme-color" id="metaTheme" content="#05070f">
+<script>try{var t=JSON.parse(localStorage.getItem('aioffice:astro:theme')||'"dark"');if(t==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+<style>
+:root{
+  --void:#05070f;--deep:#080d1e;--surf:#0f1730;--surf2:#152043;--surf3:#1c2a55;--line:#2b3a6b;--line2:#3d5090;
+  --tx:#eef2ff;--mut:#94a3cf;--dim:#6c7ba8;
+  --star:#ffd98a;--gold:#f5c451;--amber:#ff9d2e;--cyan:#35e0f0;--blue:#6ea8ff;--violet:#b18cff;--magenta:#ff3d8a;--red:#ff5a4d;--green:#4ade80;
+  --goldA:rgba(245,196,81,.15);--cyanA:rgba(53,224,240,.14);--vioA:rgba(177,140,255,.15);--magA:rgba(255,61,138,.14);--greenA:rgba(74,222,128,.14);--redA:rgba(255,90,77,.14);--blueA:rgba(110,168,255,.14);
+  --btnTx:#150e02;--shadow:0 22px 60px rgba(0,0,0,.62);--r:16px;--nav:62px;
+  --sky0:#04060f;--sky1:#0a1226;--skyStar:#ffffff;--skyLine:#4a6bb5;--skyCon:#7fb0ff;--skyEcl:#f5c451;--skyGrid:#22315e;--skyTxt:#9fb2e0;--skyHor:#35e0f0;
+}
+html[data-theme="light"]{
+  --void:#efe8d8;--deep:#e6dcc6;--surf:#fffdf6;--surf2:#f6efdd;--surf3:#efe5cd;--line:#dccfae;--line2:#c4b28a;
+  --tx:#1d1a12;--mut:#6d6349;--dim:#8b7f60;
+  --star:#b07d18;--gold:#a9741a;--amber:#b45309;--cyan:#0e7490;--blue:#3b5bdb;--violet:#6d28d9;--magenta:#be185d;--red:#c2321f;--green:#15803d;
+  --goldA:rgba(169,116,26,.13);--cyanA:rgba(14,116,144,.11);--vioA:rgba(109,40,217,.11);--magA:rgba(190,24,93,.11);--greenA:rgba(21,128,61,.11);--redA:rgba(194,50,31,.11);--blueA:rgba(59,91,219,.11);
+  --btnTx:#fffdf6;--shadow:0 14px 36px rgba(90,70,25,.16);
+  --sky0:#f7f1e0;--sky1:#eadfc4;--skyStar:#2a2416;--skyLine:#a8926a;--skyCon:#8a6f3f;--skyEcl:#b45309;--skyGrid:#d8c9a6;--skyTxt:#6d6349;--skyHor:#0e7490;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--void);color:var(--tx);line-height:1.6;min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1200px 700px at 82% -14%,rgba(177,140,255,.16),transparent 62%),
+             radial-gradient(900px 620px at 8% 106%,rgba(53,224,240,.12),transparent 60%),
+             linear-gradient(rgba(110,168,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(245,196,81,.022) 1px,transparent 1px);
+  background-size:auto,auto,54px 54px,54px 54px}
+#bgstars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aur{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(100px);opacity:.5}
+.a1{width:52vw;height:52vw;left:-15vw;top:-18vw;background:radial-gradient(circle,var(--vioA),transparent 66%);animation:dr1 34s ease-in-out infinite alternate}
+.a2{width:46vw;height:46vw;right:-13vw;bottom:-16vw;background:radial-gradient(circle,var(--goldA),transparent 66%);animation:dr2 40s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate(7vw,5vh) scale(1.14)}}
+@keyframes dr2{to{transform:translate(-6vw,-4vh) scale(1.1)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+::selection{background:var(--gold);color:var(--btnTx)}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) var(--deep)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--deep);border-radius:9px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--magenta));border-radius:9px;border:2px solid var(--deep)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--violet))}
+::-webkit-scrollbar-corner{background:var(--deep)}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
+[hidden],.hidden{display:none!important}
+svg.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1320px,95vw);margin:0 auto;position:relative;z-index:1}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--gold);color:var(--btnTx);padding:10px 16px;border-radius:0 0 10px 0;font-weight:800}.skip:focus{left:0}
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--surf);border-bottom:1px solid var(--line)}
+@supports (background:color-mix(in srgb,red,blue)){header{background:color-mix(in srgb,var(--surf) 86%,transparent);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}}
+.nav{display:flex;align-items:center;gap:12px;height:var(--nav)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logoW{width:38px;height:38px;flex:none;border-radius:11px;border:1px solid var(--line2);background:linear-gradient(135deg,var(--vioA),var(--goldA));display:grid;place-items:center;overflow:hidden}
+.logoW img{width:100%;height:100%;object-fit:contain;display:block}.logoW .lf{display:none;font-weight:900;color:var(--gold)}.logoW.noimg img{display:none}.logoW.noimg .lf{display:block}
+.brand h1{font-size:clamp(.92rem,2vw,1.12rem);font-weight:900;white-space:nowrap;letter-spacing:.2px}
+.brand h1 em{font-style:normal;background:linear-gradient(92deg,var(--gold),var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .tag{font-size:.66rem;color:var(--dim);letter-spacing:.3px}
+.nlinks{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap}
+.nlinks a{padding:6px 10px;border-radius:9px;color:var(--mut);font-size:.82rem;font-weight:700}
+.nlinks a:hover{background:var(--surf2);color:var(--tx);text-decoration:none}
+.nlinks a.on{color:var(--gold);background:var(--goldA)}
+.nctl{display:flex;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:.73rem;font-weight:800;border:1px solid var(--line);background:var(--surf2);color:var(--mut);white-space:nowrap}
+.chip b{color:var(--gold)}
+.chip.ok{border-color:var(--green);color:var(--green)}
+.chip.bad{border-color:var(--red);color:var(--red)}
+.ibtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surf2);display:grid;place-items:center;color:var(--tx);transition:.18s}
+.ibtn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px);box-shadow:0 4px 14px var(--goldA)}
+.ibtn[disabled]{opacity:.4;pointer-events:none}
+.ibtn.live{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 1px var(--cyanA)}
+main{position:relative;z-index:1;padding-top:var(--nav)}
+section{padding:46px 0;scroll-margin-top:calc(var(--nav) + 12px)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);background-image:linear-gradient(180deg,rgba(255,255,255,.04),transparent 44%)}
+html[data-theme="light"] .card{background-image:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border-radius:12px;font-weight:800;font-size:.86rem;color:var(--btnTx);background:linear-gradient(120deg,var(--gold),var(--amber));box-shadow:0 6px 20px var(--goldA);transition:.18s;border:1px solid transparent;min-height:40px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08);text-decoration:none}.btn:active{transform:translateY(0)}
+.btn.ghost{background:var(--surf2);color:var(--tx);border-color:var(--line);box-shadow:none}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.cy{background:linear-gradient(120deg,var(--cyan),var(--blue));color:#03151c}
+.btn.vi{background:linear-gradient(120deg,var(--violet),var(--magenta));color:#fff}
+.btn.dg{background:linear-gradient(120deg,var(--red),var(--magenta));color:#fff}
+.btn.sm{padding:6px 12px;font-size:.77rem;min-height:32px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.secH{font-size:clamp(1.35rem,2.8vw,1.95rem);font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.secH svg{color:var(--gold)}
+.sub{color:var(--mut);max-width:86ch;margin-bottom:20px;font-size:.92rem}
+.hero{padding:26px 0 10px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:end}
+.kick{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;letter-spacing:2.4px;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kick::before{content:"";width:24px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.hero h2{font-size:clamp(1.7rem,4vw,2.9rem);font-weight:900;line-height:1.08;margin-bottom:10px;letter-spacing:-.5px}
+.hero h2 span{background:linear-gradient(94deg,var(--gold) 6%,var(--cyan) 46%,var(--violet) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:.95rem;max-width:70ch}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stat{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-size:.73rem;color:var(--mut)}
+.stat b{display:block;font-size:1rem;color:var(--tx)}.stat b i{font-style:normal;color:var(--gold)}
+.cta{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+/* ---------- обсерватория ---------- */
+.obs{display:grid;grid-template-columns:1fr 322px;gap:16px;align-items:start}
+.skyCard{padding:14px;position:relative;overflow:hidden}
+.skyTop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.skyTop .st{font-size:.74rem;color:var(--mut);font-family:ui-monospace,Menlo,monospace}
+.skyTop .st b{color:var(--gold)}
+.skyStage{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line2);background:var(--sky0)}
+#sky{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#sky.drag{cursor:grabbing}
+.skyHud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.skyHud span{background:rgba(4,7,18,.62);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:.68rem;color:var(--mut);font-family:ui-monospace,Menlo,monospace;backdrop-filter:blur(4px)}
+html[data-theme="light"] .skyHud span{background:rgba(255,253,246,.78)}
+.skyHud b{color:var(--gold)}
+.skyBadge{position:absolute;right:10px;top:10px;display:flex;gap:6px;pointer-events:none}
+.skyBadge i{width:9px;height:9px;border-radius:50%;display:block;box-shadow:0 0 8px currentColor}
+.timeBar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.timeBar input[type=range]{flex:1;min-width:180px;accent-color:var(--gold)}
+.timeLbl{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--cyan);min-width:190px}
+.pickBox{margin-top:11px;padding:12px 14px;border-radius:12px;background:var(--surf2);border:1px solid var(--line);font-size:.85rem;min-height:74px}
+.pickBox b{color:var(--gold)}
+.pickBox .pk{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.pickBox .pg{font-size:2rem;line-height:1;color:var(--star);flex:none;width:44px;text-align:center}
+.pickBox .pm{flex:1;min-width:190px}
+.pickBox .pr{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.pickBox .pr span{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:.72rem;color:var(--mut)}
+.pickBox .pr b{color:var(--cyan)}
+/* пульт */
+.ctl{padding:14px;position:sticky;top:calc(var(--nav) + 12px);max-height:calc(100vh - var(--nav) - 26px);overflow-y:auto}
+.ctl h3{font-size:.9rem;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:8px}.ctl h3 svg{color:var(--gold)}
+.ctl .hintS{font-size:.68rem;color:var(--dim);margin-bottom:11px}
+.grp{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.grp:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.grpT{font-size:.64rem;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.fld{margin-bottom:9px}
+.fld label{display:flex;justify-content:space-between;font-size:.68rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.fld label b{color:var(--gold);font-family:ui-monospace,Menlo,monospace}
+input[type=date],input[type=time],input[type=number],select{width:100%;background:var(--deep);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:.84rem;outline:none;transition:.18s}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldA)}
+select{cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--gold);height:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tg{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:var(--deep);margin-bottom:6px;cursor:pointer;font-size:.78rem;transition:.16s}
+.tg:hover{border-color:var(--gold)}
+.tg input{accent-color:var(--gold);width:15px;height:15px;flex:none;cursor:pointer}
+.tg span{flex:1}
+.stepRow{display:flex;gap:5px;flex-wrap:wrap}
+.stepRow .btn{flex:1;min-width:0;padding:6px 4px;font-size:.72rem}
+.ctlBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ctlBtns .btn{width:100%}
+/* ---------- натал ---------- */
+.calcGrid{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.panel{padding:16px;position:sticky;top:calc(var(--nav) + 12px)}
+.panel h3{font-size:.92rem;font-weight:900;margin-bottom:11px;display:flex;align-items:center;gap:8px}.panel h3 svg{color:var(--gold)}
+.pbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.resWrap{display:flex;flex-direction:column;gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:11px}
+.ncard{padding:14px;position:relative;overflow:hidden;cursor:pointer;transition:.2s;border:1px solid var(--line);border-radius:var(--r);background:var(--surf);text-align:left}
+.ncard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--nc),transparent)}
+.ncard:hover{transform:translateY(-4px);border-color:var(--nc);box-shadow:0 14px 30px rgba(0,0,0,.34)}
+.ncard .nl{display:block;font-size:.66rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.ncard .nv{display:block;font-size:1.22rem;font-weight:900;line-height:1.22;color:var(--nc);margin:3px 0 4px}
+.ncard .nt{display:block;font-size:.74rem;color:var(--mut)}
+.box{padding:16px}.box h4{font-size:.88rem;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.box h4 svg{color:var(--cyan)}
+.steps{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;line-height:1.8;color:var(--mut);background:var(--deep);border:1px solid var(--line);border-radius:11px;padding:12px;overflow-x:auto}
+.steps b{color:var(--gold)}.steps .k{color:var(--cyan)}.steps .v{color:var(--green)}.steps .m{color:var(--violet)}.steps div{white-space:pre-wrap;word-break:break-word}
+.chartWrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+#wheel{flex:none;width:min(420px,92vw);height:auto}
+.chartLegend{flex:1;min-width:210px;font-size:.79rem;color:var(--mut)}
+.chartLegend .lg{display:flex;gap:8px;align-items:center;margin-bottom:5px}.chartLegend .lg i{width:15px;height:3px;border-radius:2px;flex:none}
+.pl{cursor:pointer}.pl text{font-size:17px;text-anchor:middle;dominant-baseline:central}.pl:hover text{fill:var(--gold)}
+.tblWrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:.79rem}
+table.tbl th,table.tbl td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.tbl th{color:var(--gold);font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+table.tbl td{color:var(--mut)}table.tbl td b{color:var(--tx)}
+.r{color:var(--magenta);font-weight:900}
+.ok{padding:11px 14px;border-radius:12px;border:1px solid var(--green);background:var(--greenA);font-size:.84rem}
+.warnBox{padding:11px 14px;border-radius:12px;border:1px solid var(--amber);background:var(--goldA);font-size:.83rem}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fchip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surf2);color:var(--mut);font-size:.78rem;font-weight:800}
+.fchip:hover{border-color:var(--gold);color:var(--gold)}.fchip.on{background:var(--gold);color:var(--btnTx);border-color:transparent}
+.numGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:13px}
+.numCard{padding:16px;scroll-margin-top:calc(var(--nav) + 18px)}
+.numCard.pulse{animation:pulse 1.4s ease}
+@keyframes pulse{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 3px var(--gold)}}
+.numCard .nh{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.numCard .nn{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:1.45rem;color:var(--nc);background:color-mix(in srgb,var(--nc) 15%,transparent);border:1px solid var(--nc)}
+.numCard h3{font-size:.98rem;font-weight:900}.numCard .kw{font-size:.71rem;color:var(--mut)}
+.numCard p{font-size:.84rem;color:var(--mut);margin-bottom:7px}
+.numCard .q{font-size:.81rem;padding:8px 10px;border-left:3px solid var(--nc);background:var(--deep);border-radius:8px;color:var(--tx)}
+.chipRow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chipRow span{background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.76rem;color:var(--mut)}.chipRow span b{color:var(--gold)}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--cyan);margin-top:8px;overflow-x:auto}
+.tblStack{display:grid;gap:13px}
+.histList{display:grid;gap:9px}
+.hitem{padding:12px 14px;border-radius:12px;background:var(--deep);border:1px solid var(--line);display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.hitem:hover{border-color:var(--gold)}.hitem .hi{flex:1;min-width:180px}.hitem .hd{font-size:.71rem;color:var(--mut)}.hitem .hn{font-weight:800;font-size:.88rem}.hitem .hv{color:var(--gold);font-weight:900}
+.empty{text-align:center;color:var(--mut);padding:20px;font-size:.86rem}
+.hon{padding:22px;border:1px solid var(--cyan);background:linear-gradient(180deg,var(--cyanA),transparent)}
+.hon ul{margin:0;padding-left:20px;color:var(--mut);font-size:.88rem}.hon li{margin-bottom:7px}.hon b{color:var(--tx)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:13px;margin-top:16px}.why .card{padding:18px}
+.why strong{display:flex;align-items:center;gap:8px;font-size:.93rem;margin-bottom:6px}.why strong svg{color:var(--gold)}.why p{color:var(--mut);font-size:.84rem}
+.svc{padding:22px;background:var(--surf2)}.svc input[type=file]{margin-top:11px;color:var(--mut);font-size:.8rem}.svc img{max-width:100%;border-radius:12px;margin-top:11px;display:none;border:1px solid var(--line)}
+.hint{font-size:.78rem;color:var(--mut);margin-top:8px}
+.support{padding:30px 26px;max-width:800px;margin:0 auto;text-align:center;border:1px solid var(--gold);background:linear-gradient(150deg,var(--goldA),transparent)}
+.support h2{font-size:clamp(1.25rem,3vw,1.7rem);color:var(--gold);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:9px}
+.support p{color:var(--mut);max-width:62ch;margin:0 auto 13px;font-size:.9rem}
+.phoneRow{display:inline-flex;align-items:center;gap:11px;flex-wrap:wrap;justify-content:center;background:var(--deep);border:1px dashed var(--gold);border-radius:14px;padding:12px 16px;margin:8px 0 12px}
+.phone{font-size:1.28rem;font-weight:900;letter-spacing:1px;color:var(--tx);cursor:pointer}
+.notes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;color:var(--mut);font-size:.83rem;margin-bottom:13px}.notes span{background:var(--surf2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.catlink{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--btnTx);background:linear-gradient(120deg,var(--gold),var(--amber));padding:10px 18px;border-radius:12px}.catlink:hover{opacity:.93;text-decoration:none}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);background:var(--surf);padding:26px 0;color:var(--mut);font-size:.83rem;margin-top:18px}
+.fin{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+#toasts{position:fixed;right:14px;bottom:14px;z-index:120;display:flex;flex-direction:column;gap:8px;max-width:min(350px,90vw)}
+.toast{padding:10px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--gold);font-size:.81rem;font-weight:700;box-shadow:var(--shadow);animation:tin .3s}
+.toast.ok{border-left-color:var(--green)}.toast.bad{border-left-color:var(--red)}.toast.warn{border-left-color:var(--amber)}.toast.out{animation:tout .3s forwards}
+@keyframes tin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}@keyframes tout{to{opacity:0;transform:translateX(26px)}}
+#modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;background:rgba(3,5,14,.76);backdrop-filter:blur(5px)}
+.dlg{width:min(420px,92vw);padding:22px;text-align:center}.dlg h3{font-size:1.02rem;font-weight:900;margin-bottom:8px}.dlg p{font-size:.84rem;color:var(--mut);margin-bottom:16px}.dlg .row{display:flex;gap:10px;justify-content:center}
+.miniSnd{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--surf2);display:inline-grid;place-items:center;color:var(--mut);flex:none;transition:.16s}
+.miniSnd:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px var(--cyanA)}.miniSnd svg.ic{width:15px;height:15px}
+.voicePanel{position:fixed;top:calc(var(--nav) + 12px);right:14px;z-index:110;width:min(352px,92vw);padding:16px;animation:tin .25s;max-height:calc(100vh - var(--nav) - 26px);overflow-y:auto}
+.voicePanel h3{font-size:.92rem;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}.voicePanel h3 svg{color:var(--cyan)}
+.vStat{font-size:.7rem;color:var(--mut);background:var(--deep);border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin-bottom:10px;font-family:ui-monospace,Menlo,monospace;line-height:1.6}
+.vStat b{color:var(--green)}.vStat i{font-style:normal;color:var(--amber)}
+.vpRow{margin-bottom:10px}.vpRow label{font-size:.68rem;font-weight:800;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:4px}.vpRow label b{color:var(--cyan)}
+.vpCheck{display:flex;gap:8px;align-items:center;font-size:.8rem;cursor:pointer;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--deep);margin-bottom:7px}.vpCheck input{accent-color:var(--cyan);width:15px;height:15px}
+.vpBtns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.vpNote{font-size:.66rem;color:var(--mut);margin-top:9px;line-height:1.7}
+#caption{position:fixed;left:14px;bottom:14px;z-index:115;max-width:min(600px,calc(100vw - 28px));display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:13px;background:var(--surf);border:1px solid var(--cyan);box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 22px var(--cyanA);animation:tin .3s}
+#caption .eq{display:flex;gap:2px;align-items:flex-end;height:17px;flex:none}
+#caption .eq i{width:3px;background:var(--cyan);border-radius:2px;animation:eqb 1s ease-in-out infinite}
+#caption .eq i:nth-child(1){height:6px}#caption .eq i:nth-child(2){height:15px;animation-delay:.15s}#caption .eq i:nth-child(3){height:9px;animation-delay:.3s}#caption .eq i:nth-child(4){height:13px;animation-delay:.45s}
+@keyframes eqb{50%{transform:scaleY(.32)}}
+#caption .ct{font-size:.78rem;color:var(--tx);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#caption .ibtn{width:30px;height:30px;flex:none}
+@media(max-width:1080px){.obs{grid-template-columns:1fr}.ctl{position:static;max-height:none}.calcGrid{grid-template-columns:1fr}.panel{position:static}.hero{grid-template-columns:1fr}.stats{justify-content:flex-start}.nlinks{order:3;width:100%;justify-content:center}}
+@media(max-width:640px){.brand .tag{display:none}.brand h1{white-space:normal;font-size:.88rem}.nav{height:auto;padding:9px 0;flex-wrap:wrap}main{padding-top:116px}section{scroll-margin-top:128px}.chip.hs{display:none}.voicePanel{top:auto;bottom:72px;right:8px}#caption{bottom:8px;left:8px}.timeLbl{min-width:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media print{header,footer,.panel,.ctl,.cta,#toasts,.svc,.support,.nlinks,.voicePanel,#caption{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #999}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sky-sec">перейти к звёздной карте</a>
+<canvas id="bgstars" aria-hidden="true"></canvas>
+<div class="aur a1"></div><div class="aur a2"></div><div class="grain"></div>
+
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></symbol>
+<symbol id="i-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 013 3v13a2.5 2.5 0 00-2.5-2.5H4z"/><path d="M20 4h-7a3 3 0 00-3 3v13a2.5 2.5 0 012.5-2.5H20z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5M12 7v5l3 2"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6"/></symbol>
+<symbol id="i-voice" viewBox="0 0 24 24"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3z"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></symbol>
+<symbol id="i-voiceOff" viewBox="0 0 24 24"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3z"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8M3 3l18 18"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></symbol>
+<symbol id="i-cycle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+</svg>
+
+<header><div class="wrap nav">
+  <div class="brand"><span class="logoW" id="logoW"><img src="favicon.ico" alt="логотип" id="logoImg"><span class="lf">✦</span></span>
+    <div><h1>анти-ии <em>астрология</em></h1><div class="tag">звёздная карта · офлайн · озвучка</div></div></div>
+  <nav class="nlinks" id="nlinks" aria-label="разделы">
+    <a href="#sky-sec">небо</a><a href="#natal">натал</a><a href="#aspects">аспекты</a><a href="#transits">транзиты</a><a href="#ref">справочник</a><a href="#formulas">формулы</a><a href="#honesty">честность</a><a href="#history">история</a><a href="#support">поддержать</a>
+  </nav>
+  <div class="nctl">
+    <span class="chip hs" id="chipVoice">голос <b>…</b></span>
+    <button class="ibtn" id="sndBtn" aria-pressed="true" title="звук: вкл / выкл (глушит всё)"><svg class="ic" id="icoSnd"><use href="#i-snd"/></svg><svg class="ic" id="icoMute" hidden><use href="#i-mute"/></svg></button>
+    <button class="ibtn" id="voiceBtn" aria-pressed="true" title="озвучка: вкл / выкл"><svg class="ic" id="icoVoiceOn"><use href="#i-voice"/></svg><svg class="ic" id="icoVoiceOff" hidden><use href="#i-voiceOff"/></svg></button>
+    <button class="ibtn" id="voiceCfgBtn" title="настройки озвучки" aria-label="настройки озвучки" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg></button>
+    <button class="ibtn" id="themeBtn" title="тема"><svg class="ic" id="icoMoon"><use href="#i-moon"/></svg><svg class="ic" id="icoSun" hidden><use href="#i-sun"/></svg></button>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+  <section class="hero" id="top">
+    <div>
+      <div class="kick">astron + logos · учение о звёздах · без нейросетей</div>
+      <h2>звёздная карта неба, <span>которую можно пересчитать</span></h2>
+      <p class="lead">астрология постулирует связь между расположением, видимостью и движением небесных тел — Солнца, Луны, планет, звёзд — и событиями на Земле, характером и судьбой человека. здесь сначала настоящая астрономия: 128 звёзд, линии созвездий, эклиптика, планеты и горизонт на любой момент. затем — культурная традиция толкования, честно отделённая от факта.</p>
+      <div class="cta">
+        <button class="btn cy" id="heroListen"><svg class="ic"><use href="#i-voice"/></svg> послушать небо</button>
+        <a class="btn ghost" href="#natal"><svg class="ic"><use href="#i-calc"/></svg> натальная карта</a>
+        <a class="btn ghost" href="#honesty"><svg class="ic"><use href="#i-shield"/></svg> чем это не является</a>
+      </div>
+    </div>
+    <div class="stats">
+      <span class="stat"><b><i>128</i> звёзд</b>реальный каталог + созвездия</span>
+      <span class="stat"><b><i>11</i> тел</b>солнце · луна · планеты · узел</span>
+      <span class="stat"><b><i>3</i> проекции</b>горизонт · небо · зодиак</span>
+      <span class="stat"><b><i>0</i> сетей</b>всё в браузере</span>
+    </div>
+  </section>
+
+  <section id="sky-sec">
+    <h2 class="secH"><svg class="ic"><use href="#i-sky"/></svg> звёздная карта <button class="miniSnd" id="readSky" title="озвучить небо" aria-label="озвучить небо"><svg class="ic"><use href="#i-voice"/></svg></button></h2>
+    <p class="sub">тяните карту мышью, крутите колесо для масштаба, нажмите звезду или планету — узнаете её и услышите. ползунки справа меняют небо вживую. время можно запустить: небо повернётся по-настоящему.</p>
+    <div class="obs">
+      <div class="card skyCard">
+        <div class="skyTop">
+          <span class="st">момент: <b id="skyMoment">—</b></span>
+          <span class="st">LST: <b id="skyLst">—</b></span>
+          <span class="st">над горизонтом: <b id="skyCount">—</b></span>
+          <button class="btn ghost sm" id="skyNow">сейчас</button>
+          <button class="btn ghost sm" id="skyBirth">момент рождения</button>
+        </div>
+        <div class="skyStage">
+          <canvas id="sky" width="900" height="640" aria-label="звёздная карта"></canvas>
+          <div class="skyHud"><span id="hudMode">проекция: горизонт</span><span id="hudZoom">масштаб ×1.0</span><span id="hudHint">тяните · колесо · клик по звезде</span></div>
+          <div class="skyBadge"><i style="color:var(--gold);background:var(--gold)"></i><i style="color:var(--cyan);background:var(--cyan)"></i><i style="color:var(--magenta);background:var(--magenta)"></i></div>
+        </div>
+        <div class="timeBar">
+          <button class="btn cy sm" id="playBtn" aria-pressed="false"><svg class="ic" id="icoPlay"><use href="#i-play"/></svg><svg class="ic" id="icoPause" hidden><use href="#i-pause"/></svg> время</button>
+          <input type="range" id="timeScrub" min="-720" max="720" step="1" value="0" aria-label="сдвиг времени в минутах">
+          <span class="timeLbl" id="timeLbl">сдвиг 0 мин</span>
+        </div>
+        <div class="pickBox" id="pickBox"><b>нажмите звезду или планету</b> — появится карточка объекта: название, созвездие, блеск, координаты, высота над горизонтом. кнопка с микрофоном прочитает её вслух.</div>
+      </div>
+
+      <div class="card ctl" id="ctlPanel">
+        <h3><svg class="ic"><use href="#i-sliders"/></svg> пульт неба</h3>
+        <div class="hintS">всё применяется мгновенно</div>
+
+        <div class="grp"><div class="grpT">проекция и место</div>
+          <div class="fld"><label for="proj">проекция</label><select id="proj"><option value="horizon">горизонт (над головой)</option><option value="equ">всё небо (RA/Dec)</option><option value="ecl">зодиакальный пояс</option></select></div>
+          <div class="fld"><label for="city">город</label><select id="city"></select></div>
+          <div class="row2"><div class="fld"><label for="lat">широта</label><input type="number" id="lat" step="0.01" min="-89" max="89" value="51.66"></div>
+            <div class="fld"><label for="lon">долгота</label><input type="number" id="lon" step="0.01" min="-180" max="180" value="39.20"></div></div>
+        </div>
+
+        <div class="grp"><div class="grpT">звёзды</div>
+          <div class="fld"><label for="magLim">предельная величина <b id="magVal">4.5</b></label><input type="range" id="magLim" min="0.5" max="5" step="0.1" value="4.5"></div>
+          <div class="fld"><label for="starSize">размер звёзд <b id="sizeVal">1.0</b></label><input type="range" id="starSize" min="0.5" max="3" step="0.1" value="1"></div>
+          <div class="fld"><label for="glow">свечение <b id="glowVal">0.6</b></label><input type="range" id="glow" min="0" max="1" step="0.05" value="0.6"></div>
+          <div class="fld"><label for="labels">подписи звёзд <b id="labVal">яркие</b></label><input type="range" id="labels" min="0" max="3" step="1" value="1"></div>
+          <div class="fld"><label for="twinkle">мерцание <b id="twVal">0.5</b></label><input type="range" id="twinkle" min="0" max="1" step="0.05" value="0.5"></div>
+        </div>
+
+        <div class="grp"><div class="grpT">вид и слои</div>
+          <div class="fld"><label for="zoom">масштаб <b id="zoomVal">1.0</b></label><input type="range" id="zoom" min="0.6" max="4" step="0.05" value="1"></div>
+          <div class="fld"><label for="pal">палитра неба</label><select id="pal"><option value="night">ночь обсерватории</option><option value="atlas">старый атлас</option><option value="neon">неон</option><option value="infra">инфракрасная</option></select></div>
+          <label class="tg"><input type="checkbox" id="lCon" checked><span>линии созвездий</span></label>
+          <label class="tg"><input type="checkbox" id="lConName" checked><span>названия созвездий</span></label>
+          <label class="tg"><input type="checkbox" id="lEcl" checked><span>эклиптика и знаки</span></label>
+          <label class="tg"><input type="checkbox" id="lPlanets" checked><span>солнце, луна, планеты</span></label>
+          <label class="tg"><input type="checkbox" id="lGrid"><span>координатная сетка</span></label>
+          <label class="tg"><input type="checkbox" id="lMW" checked><span>млечный путь</span></label>
+          <label class="tg"><input type="checkbox" id="lHorizon" checked><span>горизонт и стороны света</span></label>
+        </div>
+
+        <div class="grp"><div class="grpT">время</div>
+          <div class="fld"><label for="speed">скорость <b id="spdVal">60×</b></label><input type="range" id="speed" min="1" max="600" step="1" value="60"></div>
+          <div class="stepRow">
+            <button class="btn ghost sm" data-step="-60">−1 ч</button>
+            <button class="btn ghost sm" data-step="-10">−10 м</button>
+            <button class="btn ghost sm" data-step="10">+10 м</button>
+            <button class="btn ghost sm" data-step="60">+1 ч</button>
+          </div>
+        </div>
+
+        <div class="grp"><div class="grpT">звук</div>
+          <label class="tg"><input type="checkbox" id="ambience"><span>гул обсерватории</span></label>
+          <div class="fld"><label for="ambVol">громкость гула <b id="ambVal">0.25</b></label><input type="range" id="ambVol" min="0" max="1" step="0.05" value="0.25"></div>
+        </div>
+
+        <div class="ctlBtns">
+          <button class="btn ghost sm" id="skyReset"><svg class="ic"><use href="#i-reset"/></svg> сброс</button>
+          <button class="btn ghost sm" id="skyRand"><svg class="ic"><use href="#i-dice"/></svg> случай</button>
+          <button class="btn cy sm" id="skySpeak"><svg class="ic"><use href="#i-voice"/></svg> озвучить</button>
+          <button class="btn sm" id="skyPng"><svg class="ic"><use href="#i-dl"/></svg> png</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="natal">
+    <h2 class="secH"><svg class="ic"><use href="#i-calc"/></svg> натальная карта</h2>
+    <p class="sub">дата, время и место рождения → реальные эклиптические долготы тел по формулам Мееуса и кеплеровым элементам JPL. асцендент и дома требуют времени; часовой пояс вводится вручную (летнее время учтите сами).</p>
+    <div class="calcGrid">
+      <div class="card panel">
+        <h3><svg class="ic"><use href="#i-star"/></svg> параметры рождения</h3>
+        <div class="fld"><label for="birth">дата</label><input type="date" id="birth" value="1990-07-15"></div>
+        <div class="row2"><div class="fld"><label for="btime">время</label><input type="time" id="btime" value="12:00"></div>
+          <div class="fld"><label for="offset">пояс UTC</label><select id="offset"></select></div></div>
+        <div class="fld"><label for="houses">дома</label><select id="houses"><option value="whole">целознаковые</option><option value="equal">равнодомные от Asc</option></select></div>
+        <div class="fld"><label for="orb">орбис аспектов</label><select id="orb"><option value="3">узкий 3°</option><option value="6" selected>обычный 6°</option><option value="8">широкий 8°</option></select></div>
+        <div class="fld"><label for="detail">формулы</label><select id="detail"><option value="full">полные</option><option value="short">краткие</option></select></div>
+        <label class="tg"><input type="checkbox" id="timeUnknown"><span>время неизвестно</span></label>
+        <label class="tg"><input type="checkbox" id="showSteps" checked><span>показывать формулы</span></label>
+        <label class="tg"><input type="checkbox" id="showStars" checked><span>звёзды в натале</span></label>
+        <div class="pbtns">
+          <button class="btn cy sm" id="readAll"><svg class="ic"><use href="#i-voice"/></svg> слушать</button>
+          <button class="btn sm" id="saveBtn"><svg class="ic"><use href="#i-save"/></svg> в историю</button>
+          <button class="btn ghost sm" id="randBtn"><svg class="ic"><use href="#i-dice"/></svg> пример</button>
+          <button class="btn ghost sm" id="resetBtn"><svg class="ic"><use href="#i-reset"/></svg> сброс</button>
+          <button class="btn ghost sm" id="copyBtn"><svg class="ic"><use href="#i-copy"/></svg> копировать</button>
+          <button class="btn ghost sm" id="txtBtn"><svg class="ic"><use href="#i-doc"/></svg> .txt</button>
+        </div>
+      </div>
+      <div class="resWrap">
+        <div class="cards" id="cards"></div>
+        <div class="card box"><h4><svg class="ic"><use href="#i-grid"/></svg> колесо натала <button class="miniSnd" id="readWheel" title="озвучить колесо" aria-label="озвучить колесо"><svg class="ic"><use href="#i-voice"/></svg></button></h4>
+          <div class="chartWrap"><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="натальное колесо"></svg><div class="chartLegend" id="chartLegend"></div></div></div>
+        <div class="card box"><h4><svg class="ic"><use href="#i-table"/></svg> положения тел <button class="miniSnd" id="readPos" title="озвучить положения" aria-label="озвучить положения"><svg class="ic"><use href="#i-voice"/></svg></button></h4><div class="tblWrap"><table class="tbl" id="posTbl"></table></div></div>
+        <div class="card box" id="stepsBox"><h4><svg class="ic"><use href="#i-eye"/></svg> астрономия по шагам <button class="miniSnd" id="readSteps" title="озвучить формулы" aria-label="озвучить формулы"><svg class="ic"><use href="#i-voice"/></svg></button></h4><div class="steps" id="steps"></div></div>
+        <div class="card box"><h4><svg class="ic"><use href="#i-book"/></svg> традиция толкования <button class="miniSnd" id="readInterp" title="озвучить толкование" aria-label="озвучить толкование"><svg class="ic"><use href="#i-voice"/></svg></button></h4><div id="interp"></div></div>
+        <div id="noteBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aspects">
+    <h2 class="secH"><svg class="ic"><use href="#i-cycle"/></svg> аспекты, дома, звёзды</h2>
+    <p class="sub">аспекты — угловые расстояния между телами по открытым правилам. дома — секторы от асцендента. звёзды — реальные долготы на дату рождения.</p>
+    <div class="tblStack">
+      <div class="card box"><h4>аспекты <button class="miniSnd" id="readAsp" title="озвучить аспекты" aria-label="озвучить аспекты"><svg class="ic"><use href="#i-voice"/></svg></button></h4><div class="tblWrap"><table class="tbl" id="aspTbl"></table></div></div>
+      <div class="card box" id="housesBox"><h4>дома</h4><div class="tblWrap"><table class="tbl" id="houseTbl"></table></div></div>
+      <div class="card box" id="starsBox"><h4>звёзды в натале <button class="miniSnd" id="readNStars" title="озвучить звёзды" aria-label="озвучить звёзды"><svg class="ic"><use href="#i-voice"/></svg></button></h4><div class="tblWrap"><table class="tbl" id="starTbl"></table></div><p class="hint">долготы J2000 пересчитаны прецессией ≈ 50.29″/год; соединения к телам ищем в орбисе 2°.</p></div>
+    </div>
+  </section>
+
+  <section id="transits">
+    <h2 class="secH"><svg class="ic"><use href="#i-cycle"/></svg> транзиты: небо сегодня к наталу</h2>
+    <p class="sub">текущие положения планет сравниваются с натальными точками. движение тел реально; «связь с событиями» — постулат традиции, а не доказанный факт.</p>
+    <div class="card box"><h4>транзиты <button class="miniSnd" id="readTransits" title="озвучить транзиты" aria-label="озвучить транзиты"><svg class="ic"><use href="#i-voice"/></svg></button></h4><div class="tblWrap"><table class="tbl" id="transTbl"></table></div><p class="hint" id="transNote"></p></div>
+  </section>
+
+  <section id="ref">
+    <h2 class="secH"><svg class="ic"><use href="#i-book"/></svg> справочник <button class="miniSnd" id="readRef" title="озвучить справочник" aria-label="озвучить справочник"><svg class="ic"><use href="#i-voice"/></svg></button></h2>
+    <p class="sub">функции планет, стили знаков и созвездия каталога — культурная традиция символов, не диагноз и не прогноз.</p>
+    <div class="filters" id="refFilter"></div>
+    <div class="numGrid" id="refGrid"></div>
+  </section>
+
+  <section id="formulas">
+    <h2 class="secH"><svg class="ic"><use href="#i-table"/></svg> открытые формулы <button class="miniSnd" id="readFormulas" title="озвучить формулы" aria-label="озвучить формулы"><svg class="ic"><use href="#i-voice"/></svg></button></h2>
+    <p class="sub">по этим формулам считается и звёздная карта, и натал. любой шаг повторяется на бумаге.</p>
+    <div class="tblStack">
+      <div class="card box"><h4>кеплеровы элементы планет (JPL, 1800–2050, J2000)</h4><div class="tblWrap"><table class="tbl" id="elTbl"></table></div><div class="formula">M = L − ϖ · E − e·sin E = M (Ньютон) · x′ = a(cos E − e), y′ = a√(1−e²)·sin E · поворот ω = ϖ − Ω, наклон I, узел Ω → гелиоцентрические XYZ · геоцентр = планета − Земля · λ = atan2(y,x) + прецессия</div></div>
+      <div class="card box"><h4>солнце, луна, узел</h4><div class="formula">солнце: L₀ = 280.46646 + 36000.76983·T · M = 357.52911 + 35999.05029·T · C = 1.914602·sin M + 0.019993·sin 2M + 0.000289·sin 3M · λ = L₀ + C</div><div class="formula">луна: усечённый ряд Мееуса (гл. 47) — 50 членов долготы и 30 широты по аргументам D, M, M′, F · точность ≈ 0.01–0.05°</div><div class="formula">раху: Ω = 125.04452 − 1934.136261·T · кету = Ω + 180° · ретроград: λ(t+½д) − λ(t−½д) &lt; 0</div></div>
+      <div class="card box"><h4>звёздная карта: время, горизонт, проекции</h4><div class="formula">JD · T = (JD − 2451545)/36525 · GMST = 280.46061837 + 360.98564736629·(JD − 2451545) · LST = GMST + долгота · H = LST − α</div><div class="formula">высота: sin h = sin δ·sin φ + cos δ·cos φ·cos H · азимут от севера: A = atan2(−cos δ·sin H, sin δ·cos φ − cos δ·sin φ·cos H)</div><div class="formula">стереография от зенита: r = R·tan((90° − h)/2) · x = cx − r·sin A, y = cy − r·cos A (север сверху, восток слева)</div><div class="formula">эклиптика → экватор: sin δ = sin β·cos ε + cos β·sin ε·sin λ · α = atan2(sin λ·cos ε − tan β·sin ε, cos λ) · ε = 23.4393°</div><div class="formula">млечный путь: галактическая плоскость b = 0 → экватор через NGP (α 192.859°, δ 27.128°, l_NCP 122.932°)</div></div>
+      <div class="card box"><h4>асцендент, дома, аспекты</h4><div class="formula">Asc = atan2(cos LST, −(sin LST·cos ε + tan φ·sin ε)) · MC = atan2(sin LST, cos LST·cos ε)</div><div class="formula">целознаковые: дом = ((знак тела − знак Asc) mod 12) + 1 · равнодомные: дом = floor((λ − Asc) mod 360 / 30) + 1</div><div class="chipRow" id="aspRules"></div></div>
+      <div class="card box"><h4>знаки зодиака</h4><div class="tblWrap"><table class="tbl" id="signTbl"></table></div></div>
+    </div>
+  </section>
+
+  <section id="honesty">
+    <h2 class="secH"><svg class="ic"><use href="#i-shield"/></svg> честно о методе <button class="miniSnd" id="readHonesty" title="озвучить раздел" aria-label="озвучить раздел"><svg class="ic"><use href="#i-voice"/></svg></button></h2>
+    <div class="card hon"><ul id="honList">
+      <li><b>астрология — не наука.</b> это совокупность концепций и практик, постулирующих связь небесных тел с земными событиями, характером и судьбой. научных подтверждений предсказательной силы нет.</li>
+      <li><b>астрономическая часть — настоящая математика.</b> положения тел проверены по эталонным векторам Мееуса: Солнце 13.10.1992 = 199.9099° (эталон 199.90895°), Луна 12.04.1992 = 133.1652° (эталон 133.162655°); равноденствие и новолуние 2000 года; высота асцендента над горизонтом ровно 0°; долготы Сириуса 104.08°, Регула 149.83°, Спики 203.84°.</li>
+      <li><b>точность приближённая.</b> планеты ≈ 0.1–0.5°, луна ≈ 0.01–0.05°, звёзды ≈ 0.1° (прецессия приближена). это не эфемерида: для точных значений сверяйтесь со специализированными источниками.</li>
+      <li><b>эффект барнума.</b> общие описания кажутся «про меня» почти любому. проверяйте себя наблюдением, а не верьте тексту.</li>
+      <li><b>мы ничего не предсказываем.</b> транзиты — реальная геометрия неба; «влияние на события» — постулат традиции. никаких прогнозов судьбы, здоровья, денег и отношений.</li>
+      <li><b>никаких нейросетей и сети.</b> результат — арифметика и тригонометрия, каждый шаг показан. данные не покидают устройство; озвучка системным голосом, голоса «онлайн» помечены.</li>
+      <li><b>не заменяет специалиста.</b> при тяжёлых переживаниях обратитесь к живому человеку: психологу, врачу или на линию поддержки. решения принимаете вы.</li>
+    </ul>
+    <div class="why">
+      <div class="card"><strong><svg class="ic"><use href="#i-eye"/></svg> проверяемость</strong><p>каталог звёзд, элементы планет, ряд луны и формулы горизонта открыты: любой шаг повторяется вручную.</p></div>
+      <div class="card"><strong><svg class="ic"><use href="#i-shield"/></svg> приватность</strong><p>один файл, ноль сетевых запросов, история только в localStorage вашего браузера.</p></div>
+      <div class="card"><strong><svg class="ic"><use href="#i-heart"/></svg> бесплатно навсегда</strong><p>социальный проект без подписок, рекламы и платных «расширенных» толкований.</p></div>
+    </div></div>
+  </section>
+
+  <section id="history">
+    <h2 class="secH"><svg class="ic"><use href="#i-hist"/></svg> история карт</h2>
+    <p class="sub">сохраняется локально, максимум 20 записей. можно восстановить, удалить и выгрузить.</p>
+    <div class="card box"><div class="pbtns" style="margin:0 0 13px">
+      <button class="btn ghost sm" id="histJson"><svg class="ic"><use href="#i-dl"/></svg> экспорт json</button>
+      <button class="btn ghost sm" id="histTxt"><svg class="ic"><use href="#i-doc"/></svg> экспорт txt</button>
+      <button class="btn dg sm" id="histClear"><svg class="ic"><use href="#i-trash"/></svg> очистить</button></div>
+      <div class="histList" id="histList"></div></div>
+  </section>
+
+  <section id="service">
+    <h2 class="secH"><svg class="ic"><use href="#i-dl"/></svg> портативная копия и картинки</h2>
+    <p class="sub">приложение — один файл и работает без сети. копия скачивается без ваших данных и с вшитым логотипом; картинки для соцпревью и pwa готовятся из favicon.ico.</p>
+    <div class="card svc"><div class="pbtns" style="margin:0">
+      <button class="btn" id="dlOffline"><svg class="ic"><use href="#i-dl"/></svg> портативная копия (.html)</button>
+      <button class="btn ghost" id="dlAssets"><svg class="ic"><use href="#i-grid"/></svg> все 4 png</button>
+      <button class="btn ghost sm" id="dlOg">og-image</button><button class="btn ghost sm" id="dl180">180</button>
+      <button class="btn ghost sm" id="dl192">192</button><button class="btn ghost sm" id="dl512">512</button>
+      <button class="btn ghost sm" id="prevOg"><svg class="ic"><use href="#i-eye"/></svg> предпросмотр</button></div>
+      <input type="file" id="assetFile" accept=".ico,.png,image/*" aria-label="выбрать логотип">
+      <p class="hint" id="assetMsg">если favicon.ico не загружается (file://), выберите логотип вручную — после этого заработают png, манифест и вшивка иконки в портативную копию.</p>
+      <img id="ogPrev" alt="предпросмотр og-image"></div>
+  </section>
+
+  <section id="support"><div class="card support">
+    <h2><svg class="ic"><use href="#i-heart"/></svg> поддержать проект</h2>
+    <p>приложение бесплатное. было и останется.<br>если проект помог вам или вашим близким — можете поддержать разработку добровольным переводом.</p>
+    <div class="phoneRow"><span class="phone" id="phone">8-920-227-56-76</span><button class="btn sm" id="copyPhone"><svg class="ic"><use href="#i-copy"/></svg> копировать номер</button></div>
+    <div class="notes"><span>деньги придут мгновенно</span><span>без комиссии</span><span>безопасно</span></div>
+    <p style="color:var(--green)">спасибо за поддержку!</p>
+    <a class="catlink" href="https://ancf-hue.github.io/" target="_blank" rel="noopener">каталог бесплатных офлайн-приложений anti-ai shield</a>
+  </div></section>
+</div></main>
+
+<footer><div class="wrap fin"><span>© <span id="year">2026</span> анти-ии астрология — бесплатный социальный проект · не наука и не прогноз</span>
+<span><a href="https://ancf-hue.github.io/" target="_blank" rel="noopener">каталог anti-ai shield</a></span></div></footer>
+
+<div class="card voicePanel" id="voicePanel" hidden>
+  <h3><svg class="ic"><use href="#i-voice"/></svg> озвучка</h3>
+  <div class="vStat" id="vStat">проверяю голоса…</div>
+  <div class="vpRow"><label for="voiceSelect">голос устройства</label><select id="voiceSelect"></select></div>
+  <div class="vpRow"><label for="voiceRate">скорость <b id="rateVal">1.00</b></label><input type="range" id="voiceRate" min="0.6" max="1.6" step="0.05"></div>
+  <div class="vpRow"><label for="voiceVol">громкость <b id="volVal">1.00</b></label><input type="range" id="voiceVol" min="0" max="1" step="0.05"></div>
+  <div class="vpRow"><label for="voicePitch">тон <b id="pitchVal">1.00</b></label><input type="range" id="voicePitch" min="0.6" max="1.4" step="0.05"></div>
+  <label class="vpCheck"><input type="checkbox" id="voiceAuto"><span>читать после изменения параметров</span></label>
+  <div class="vpBtns"><button class="btn cy sm" id="voiceTest">проверить голос</button><button class="btn ghost sm" id="voiceStop">стоп</button><button class="btn ghost sm" id="voiceClose">закрыть</button></div>
+  <p class="vpNote">если звука нет: нажмите «проверить голос» (браузер разрешает речь только после вашего действия), выберите русский голос из списка, проверьте громкость системы и что вкладка не заглушена. Esc останавливает чтение. голос с пометкой «онлайн» отправляет текст в сеть — для приватности выбирайте «офлайн».</p>
+</div>
+<div id="caption" hidden aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="ct" id="capText"></span>
+<button class="ibtn" id="capStop" title="остановить озвучку" aria-label="остановить озвучку"><svg class="ic"><use href="#i-stop"/></svg></button></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" hidden><div class="card dlg" role="dialog" aria-modal="true" aria-labelledby="mT"><h3 id="mT"></h3><p id="mP"></p><div class="row"><button class="btn ghost" id="mNo">отмена</button><button class="btn dg" id="mYes">подтвердить</button></div></div></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.getElementById(s);};
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+$('year').textContent=new Date().getFullYear();
+var K={state:'aioffice:astro:state',sky:'aioffice:astro:sky',hist:'aioffice:astro:hist',theme:'aioffice:astro:theme',snd:'aioffice:astro:snd',voice:'aioffice:astro:voice',vcfg:'aioffice:astro:vcfg'};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
+function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+/* ================= звук ================= */
+var sound=!!store.get(K.snd,true);
+var SFX={ctx:null,master:null,amb:null,ambGain:null,ambOn:false,ambVol:.25,
+ ensure:function(){try{if(!this.ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=sound?1:0;this.master.connect(this.ctx.destination);}if(this.ctx.state==='suspended')this.ctx.resume();}catch(e){}},
+ setMute:function(){if(this.master)this.master.gain.value=sound?1:0;},
+ tone:function(f,t,d,g,type){var c=this.ctx;if(!c)return;var o=c.createOscillator(),v=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,c.currentTime+t);v.gain.setValueAtTime(0,c.currentTime+t);v.gain.linearRampToValueAtTime(g,c.currentTime+t+.012);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(v);v.connect(this.master);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05);},
+ play:function(n){if(!sound)return;this.ensure();if(!this.ctx)return;try{
+  if(n==='tick')this.tone(880,0,.045,.018,'triangle');
+  else if(n==='star'){this.tone(1318.5,0,.35,.03);this.tone(1975.5,.03,.3,.016);}
+  else if(n==='planet'){this.tone(392,0,.4,.032);this.tone(587.33,.05,.35,.02);this.tone(784,.1,.3,.012);}
+  else if(n==='bell'){this.tone(523.25,0,.5,.04);this.tone(783.99,.04,.45,.025);this.tone(1046.5,.09,.4,.016);}
+  else if(n==='soft'){this.tone(440,0,.16,.026);this.tone(660,.05,.18,.018);}
+  else if(n==='bad')this.tone(160,0,.22,.03,'sawtooth');}catch(e){}},
+ ambience:function(onFlag){this.ensure();if(!this.ctx)return;
+  if(onFlag&&!this.amb){try{
+   var c=this.ctx,g=c.createGain();g.gain.value=0;g.connect(this.master);
+   var o1=c.createOscillator(),o2=c.createOscillator(),o3=c.createOscillator(),lp=c.createBiquadFilter();
+   lp.type='lowpass';lp.frequency.value=420;
+   o1.type='sine';o1.frequency.value=55;o2.type='sine';o2.frequency.value=82.5;o3.type='triangle';o3.frequency.value=110.3;
+   var lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.06;lg.gain.value=26;lfo.connect(lg);lg.connect(lp.frequency);
+   o1.connect(lp);o2.connect(lp);o3.connect(lp);lp.connect(g);
+   o1.start();o2.start();o3.start();lfo.start();
+   this.amb={o:[o1,o2,o3,lfo],g:g};this.ambGain=g;
+   g.gain.linearRampToValueAtTime(this.ambVol*.05,c.currentTime+1.2);
+  }catch(e){}}
+  else if(!onFlag&&this.amb){try{var a=this.amb;this.amb=null;this.ambGain=null;a.g.gain.linearRampToValueAtTime(0,this.ctx.currentTime+.5);setTimeout(function(){a.o.forEach(function(o){try{o.stop();}catch(e){}});},700);}catch(e){}}
+  else if(onFlag&&this.ambGain){try{this.ambGain.gain.linearRampToValueAtTime(this.ambVol*.05,this.ctx.currentTime+.3);}catch(e){}}
+  this.ambOn=!!onFlag;}};
+['pointerdown','keydown','touchstart'].forEach(function(ev){window.addEventListener(ev,function(){SFX.ensure();if(SKY.ambience)SFX.ambience(true);},{once:true,passive:true});});
+function syncSnd(){$('icoSnd').hidden=!sound;$('icoMute').hidden=sound;$('sndBtn').setAttribute('aria-pressed',String(sound));SFX.setMute();}
+on('sndBtn','click',function(){sound=!sound;store.set(K.snd,sound);syncSnd();if(sound){SFX.ensure();SFX.play('soft');}toast(sound?'звук включён':'звук выключен полностью');});
+
+/* ================= тема ================= */
+var theme=store.get(K.theme,'dark');if(theme!=='light')theme='dark';
+function applyTheme(){document.documentElement.dataset.theme=theme;$('icoMoon').hidden=theme==='light';$('icoSun').hidden=theme!=='light';
+ var mt=$('metaTheme');if(mt)mt.content=theme==='light'?'#efe8d8':'#05070f';BG.refresh();SKY.dirty=true;}
+on('themeBtn','click',function(){theme=theme==='dark'?'light':'dark';store.set(K.theme,theme);applyTheme();SFX.play('tick');});
+
+/* ================= тосты / модал ================= */
+function toast(m,t){var e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;$('toasts').appendChild(e);setTimeout(function(){e.classList.add('out');setTimeout(function(){e.remove();},320);},3000);}
+var mRes=null,mLast=null;
+function ask(t,p){return new Promise(function(r){mRes=r;mLast=document.activeElement;$('mT').textContent=t;$('mP').textContent=p;$('modal').hidden=false;$('mYes').focus();});}
+function closeM(v){$('modal').hidden=true;if(mLast&&mLast.focus){try{mLast.focus();}catch(e){}}mLast=null;if(mRes){var r=mRes;mRes=null;r(v);}}
+on('mYes','click',function(){closeM(true);});on('mNo','click',function(){closeM(false);});
+$('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeM(false);});
+async function copyText(t,btn){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);}else{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}if(btn){var o=btn.innerHTML;btn.innerHTML='✓ скопировано';setTimeout(function(){btn.innerHTML=o;},1800);}toast('скопировано','ok');}catch(e){toast('не удалось скопировать','bad');}}
+function download(n,b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function downloadData(n,u){var a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();}
+
+/* ================= фон ================= */
+var BG={c:null,x:null,pts:[],t:0,
+ refresh:function(){if(RM&&this.x)this.paint();},
+ init:function(){this.c=$('bgstars');if(!this.c)return;this.x=this.c.getContext('2d');this.resize();window.addEventListener('resize',this.resize.bind(this));if(!RM)this.loop();else this.paint();},
+ resize:function(){if(!this.c)return;var d=Math.min(devicePixelRatio||1,2);this.c.width=innerWidth*d;this.c.height=innerHeight*d;this.c.style.width=innerWidth+'px';this.c.style.height=innerHeight+'px';if(this.x)this.x.setTransform(d,0,0,d,0,0);this.pts=[];var n=Math.min(120,Math.floor(innerWidth/11));for(var i=0;i<n;i++)this.pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.4+Math.random()*1.3,p:Math.random()*6.28,s:.3+Math.random()*1.1});if(RM)this.paint();},
+ paint:function(){if(!this.x)return;var L=theme==='light';this.x.clearRect(0,0,innerWidth,innerHeight);for(var i=0;i<this.pts.length;i++){var p=this.pts[i],a=(L?.08:.14)+(L?.07:.2)*(.5+.5*Math.sin(this.t*p.s+p.p));this.x.fillStyle=L?'rgba(109,40,217,'+a+')':'rgba(226,234,255,'+a+')';this.x.beginPath();this.x.arc(p.x,p.y,p.r,0,6.2832);this.x.fill();}},
+ loop:function(){var s=this;if(!this.x)return;this.t+=.016;this.paint();requestAnimationFrame(function(){s.loop();});}};
+
+/* ================= данные ================= */
+var D2R=Math.PI/180,R2D=180/Math.PI,EPS=23.4392911*D2R,PREC=1.396971;
+var SIGNS=[
+ {n:'овен',g:'♈',el:'огонь',mo:'кардинальный',ru:'марс',st:'импульса и прямоты'},
+ {n:'телец',g:'♉',el:'земля',mo:'фиксированный',ru:'венера',st:'устойчивости и вкуса'},
+ {n:'близнецы',g:'♊',el:'воздух',mo:'мутабельный',ru:'меркурий',st:'вопросов и контакта'},
+ {n:'рак',g:'♋',el:'вода',mo:'кардинальный',ru:'луна',st:'заботы и памяти'},
+ {n:'лев',g:'♌',el:'огонь',mo:'фиксированный',ru:'солнце',st:'сцены и щедрости'},
+ {n:'дева',g:'♍',el:'земля',mo:'мутабельный',ru:'меркурий',st:'порядка и пользы'},
+ {n:'весы',g:'♎',el:'воздух',mo:'кардинальный',ru:'венера',st:'равновесия и союза'},
+ {n:'скорпион',g:'♏',el:'вода',mo:'фиксированный',ru:'марс · плутон',st:'глубины и воли'},
+ {n:'стрелец',g:'♐',el:'огонь',mo:'мутабельный',ru:'юпитер',st:'горизонта и смысла'},
+ {n:'козерог',g:'♑',el:'земля',mo:'кардинальный',ru:'сатурн',st:'дисциплины и вершины'},
+ {n:'водолей',g:'♒',el:'воздух',mo:'фиксированный',ru:'сатурн · уран',st:'идей и свободы'},
+ {n:'рыбы',g:'♓',el:'вода',mo:'мутабельный',ru:'юпитер · нептун',st:'сострадания и воображения'}];
+var ELC={'огонь':'#ff9d2e','земля':'#4ade80','воздух':'#35e0f0','вода':'#6ea8ff'};
+var PL=[
+ {k:'sun',n:'солнце',g:'☉',c:'#f5c451',f:'воля и ядро личности'},
+ {k:'moon',n:'луна',g:'☽',c:'#cfe0ff',f:'чувства, быт, память'},
+ {k:'mercury',n:'меркурий',g:'☿',c:'#4ade80',f:'мышление и речь'},
+ {k:'venus',n:'венера',g:'♀',c:'#ff3d8a',f:'вкус, симпатия, ценности'},
+ {k:'mars',n:'марс',g:'♂',c:'#ff5a4d',f:'напор и действие'},
+ {k:'jupiter',n:'юпитер',g:'♃',c:'#ff9d2e',f:'рост, смысл, щедрость'},
+ {k:'saturn',n:'сатурн',g:'♄',c:'#b18cff',f:'границы, дисциплина, время'},
+ {k:'uranus',n:'уран',g:'♅',c:'#6ea8ff',f:'свобода и скачок'},
+ {k:'neptune',n:'нептун',g:'♆',c:'#35e0f0',f:'мечта и растворение'},
+ {k:'pluto',n:'плутон',g:'♇',c:'#ff3d8a',f:'глубина и власть'},
+ {k:'node',n:'раху',g:'☊',c:'#94a3cf',f:'вектор роста (северный узел)'}];
+var EL={
+ mercury:[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593,.00000037,.00001906,-.00594749,149472.67411175,.16047689,-.12534081],
+ venus:[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255,.0000039,-.00004107,-.0007889,58517.81538729,.00268329,-.27769418],
+ earth:[1.00000261,.01671123,-.00001531,100.46457166,102.93768193,0,.00000562,-.00004392,-.01294668,35999.37244981,.32327364,0],
+ mars:[1.52371034,.0933941,1.84969142,-4.55343205,-23.94362959,49.55953891,.00001847,.00007882,-.00813131,19140.30268499,.44441088,-.29257343],
+ jupiter:[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106],
+ saturn:[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794],
+ uranus:[19.18916464,.04725744,.77263783,313.23810451,170.9542763,74.01692503,-.00196176,-.00004397,-.00242939,428.48202785,.40805281,.04240589],
+ neptune:[30.06992276,.00859048,1.77004347,-55.12002969,44.96476227,131.78422574,.00026291,.00005105,.00035372,218.45945325,-.32241464,-.00508664],
+ pluto:[39.48211675,.2488273,17.14001206,238.92903833,224.06891629,110.30393684,-.00031596,.0000517,.00004818,145.20780515,-.04062942,-.01183482]};
+var LT=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487]];
+var BT=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463],[2,-1,0,1,2211],[2,-1,-1,-1,2065],[0,1,-1,-1,-1870],[4,0,-1,-1,1828],[0,1,0,1,-1794],[0,0,0,3,-1749],[0,1,-1,1,-1565],[1,0,0,1,-1491],[0,1,1,1,-1475],[0,1,1,-1,-1410],[0,1,0,-1,-1344],[1,0,0,-1,-1335],[0,0,3,1,1107],[4,0,0,-1,1021],[4,0,-1,1,833]];
+/* каталог: ключ, имя, RA ч, Dec °, величина, созвездие, цвет(0 бел,1 голуб,2 жёлт,3 оранж,4 красн) */
+var STARS=[
+["betelgeuse","бетельгейзе",5.9195,7.407,.50,"орион",4],["rigel","ригель",5.2423,-8.202,.18,"орион",1],
+["bellatrix","беллатрикс",5.4188,6.350,1.64,"орион",1],["mintaka","минтака",5.5334,-.299,2.25,"орион",1],
+["alnilam","альнилам",5.6036,-1.202,1.69,"орион",1],["alnitak","альнитак",5.6793,-1.943,1.74,"орион",1],
+["saiph","саиф",5.7959,-9.670,2.07,"орион",1],["meissa","мейсса",5.5855,9.934,3.39,"орион",0],
+["hatysa","хатиса",5.5905,-5.910,2.75,"орион",1],
+["dubhe","дубхе",11.0621,61.751,1.79,"большая медведица",3],["merak","мерак",11.0307,56.382,2.37,"большая медведица",0],
+["phecda","фекда",11.8972,53.695,2.44,"большая медведица",0],["megrez","мегрец",12.2571,57.033,3.31,"большая медведица",0],
+["alioth","алиот",12.9005,55.960,1.77,"большая медведица",0],["mizar","мицар",13.3987,54.925,2.23,"большая медведица",0],
+["alkaid","алькаид",13.7923,49.313,1.86,"большая медведица",1],
+["caph","каф",.1530,59.150,2.28,"кассиопея",2],["schedar","шедар",.6751,56.537,2.24,"кассиопея",3],
+["gammacas","нави",.9451,60.717,2.47,"кассиопея",1],["ruchbah","рукба",1.4304,60.235,2.68,"кассиопея",0],
+["segin","сегин",1.9066,63.670,3.35,"кассиопея",1],
+["deneb","денеб",20.6905,45.280,1.25,"лебедь",0],["sadr","садр",20.3705,40.257,2.23,"лебедь",2],
+["gienah","гиенах",20.7702,33.970,2.48,"лебедь",3],["dcyg","дельта лебедя",19.7495,45.131,2.87,"лебедь",1],
+["albireo","альбирео",19.5120,27.960,3.05,"лебедь",3],
+["vega","вега",18.6156,38.784,.03,"лира",0],["sheliak","шелиак",18.8347,33.363,3.52,"лира",1],
+["sulafat","сулафат",18.9824,32.690,3.25,"лира",1],["dlyr","дельта лиры",18.9084,36.899,4.22,"лира",4],
+["zlyr","дзета лиры",18.7462,37.605,4.34,"лира",0],
+["altair","альтаир",19.8464,8.868,.76,"орёл",0],["tarazed","таразед",19.7710,10.613,2.72,"орёл",3],
+["alshain","альшаин",19.9219,6.407,3.71,"орёл",2],["daql","дельта орла",19.4250,3.115,3.36,"орёл",2],
+["zaql","дзета орла",19.0902,13.863,2.99,"орёл",0],["taql","тета орла",20.1884,-.821,3.24,"орёл",1],
+["laql","лямбда орла",19.1041,-4.883,3.43,"орёл",1],
+["antares","антарес",16.4901,-26.432,1.06,"скорпион",4],["graffias","граффиас",16.0906,-19.805,2.62,"скорпион",1],
+["dschubba","джубба",16.0056,-22.622,2.29,"скорпион",1],["psco","пи скорпиона",15.9809,-26.114,2.89,"скорпион",1],
+["ssco","сигма скорпиона",16.3536,-25.593,2.89,"скорпион",1],["tsco","тау скорпиона",16.5981,-28.216,2.82,"скорпион",1],
+["esco","эпсилон скорпиона",16.8361,-34.293,2.29,"скорпион",3],["msco","мю скорпиона",16.8643,-38.048,3.00,"скорпион",1],
+["zsco","дзета скорпиона",16.9097,-42.361,3.62,"скорпион",3],["etsco","эта скорпиона",17.2026,-43.239,3.33,"скорпион",2],
+["sargas","саргас",17.6220,-42.998,1.86,"скорпион",2],["isco","йота скорпиона",17.7930,-40.127,2.99,"скорпион",2],
+["ksco","каппа скорпиона",17.7081,-39.030,2.39,"скорпион",1],["shaula","шаула",17.5601,-37.104,1.62,"скорпион",1],
+["lesath","лесат",17.5127,-37.296,2.70,"скорпион",1],
+["regulus","регул",10.1395,11.967,1.36,"лев",1],["etleo","эта льва",10.1222,16.763,3.48,"лев",0],
+["algieba","альгиеба",10.3329,19.842,2.08,"лев",3],["adhafera","адхафера",10.2782,23.417,3.43,"лев",2],
+["muleo","мю льва",9.8794,26.007,3.88,"лев",3],["epsleo","эпсилон льва",9.7642,23.774,2.98,"лев",2],
+["chertan","чертан",11.2373,15.430,3.32,"лев",0],["denebola","денебола",11.8177,14.572,2.14,"лев",0],
+["zosma","зосма",11.2351,20.524,2.56,"лев",0],
+["aldebaran","альдебаран",4.5987,16.509,.87,"телец",3],["elnath","эльнат",5.4382,28.608,1.65,"телец",1],
+["ztau","дзета тельца",5.6274,21.143,3.00,"телец",1],["gtau","гамма тельца",4.3299,15.628,3.65,"телец",3],
+["dtau","дельта тельца",4.3822,17.543,3.77,"телец",3],["etau","эпсилон тельца",4.4769,19.180,3.53,"телец",3],
+["ttau","тета тельца",4.4776,15.871,3.40,"телец",0],["ltau","лямбда тельца",4.0114,12.490,3.47,"телец",1],
+["alcyone","альциона · плеяды",3.7914,24.105,2.87,"телец",1],
+["pollux","поллукс",7.7553,28.026,1.14,"близнецы",3],["castor","кастор",7.5766,31.888,1.58,"близнецы",0],
+["alhena","альхена",6.6285,16.399,1.93,"близнецы",0],["wasat","васат",7.3354,21.982,3.53,"близнецы",2],
+["mebsuta","мебсута",6.7323,25.131,3.06,"близнецы",2],["tejat","тежат",6.3827,22.514,2.87,"близнецы",4],
+["propus","пропус",6.2479,22.507,3.31,"близнецы",4],["xgem","кси близнецов",6.7542,12.896,3.35,"близнецы",2],
+["kgem","каппа близнецов",7.7407,24.398,3.57,"близнецы",2],
+["sirius","сириус",6.7525,-16.716,-1.46,"большой пёс",0],["mirzam","мирцам",6.3783,-17.956,1.98,"большой пёс",1],
+["muliphein","мулифейн",7.0626,-15.633,4.11,"большой пёс",1],["wezen","везен",7.1399,-26.393,1.83,"большой пёс",2],
+["adhara","адара",6.9770,-28.972,1.50,"большой пёс",1],["aludra","алудра",7.4015,-29.303,2.45,"большой пёс",1],
+["procyon","процион",7.6550,5.225,.34,"малый пёс",2],["gomeisa","гомейса",7.4525,8.289,2.89,"малый пёс",1],
+["capella","капелла",5.2782,45.998,.08,"возничий",2],["menkalinan","менкалинан",5.9921,44.947,1.90,"возничий",0],
+["taur","тета возничего",5.9953,37.213,2.62,"возничий",0],["iaur","йота возничего",4.9499,33.166,2.69,"возничий",3],
+["arcturus","арктур",14.2610,19.182,-.05,"волопас",3],["izar","изар",14.7498,27.074,2.35,"волопас",3],
+["muphrid","муфрид",13.9114,18.398,2.68,"волопас",2],["gboo","гамма волопаса",14.5350,38.308,3.03,"волопас",0],
+["dboo","дельта волопаса",15.2582,33.315,3.47,"волопас",2],
+["spica","спика",13.4199,-11.161,.98,"дева",1],["zavijava","завиява",11.8448,1.765,3.60,"дева",2],
+["porrima","поррима",12.6943,-1.449,2.74,"дева",2],["auva","аува",12.9267,3.397,3.38,"дева",4],
+["vindemiatrix","виндемиатрикс",13.0363,10.959,2.83,"дева",2],["heze","хезе",13.5782,-.596,3.38,"дева",0],
+["zaniah","заниях",12.3318,-.667,3.89,"дева",0],
+["zubenelgenubi","зубенельгенуби",14.8479,-16.042,2.75,"весы",0],["zubeneschamali","зубенешамали",15.2834,-9.383,2.61,"весы",1],
+["glib","гамма весов",15.5920,-14.789,3.91,"весы",3],["slib","сигма весов",15.0678,-25.282,3.29,"весы",4],
+["kausaustralis","каус аустралис",18.4029,-34.385,1.79,"стрелец",1],["kausmedia","каус медиа",18.3499,-29.828,2.70,"стрелец",3],
+["kausborealis","каус бореалис",18.4662,-25.421,2.82,"стрелец",3],["phisgr","фи стрельца",18.7621,-26.991,3.17,"стрелец",2],
+["nunki","нунки",18.9211,-26.297,2.05,"стрелец",1],["ascella","асцелла",19.0435,-29.880,2.60,"стрелец",0],
+["tausgr","тау стрельца",19.1156,-27.670,3.32,"стрелец",3],["alnasl","альнасл",18.0968,-30.424,2.98,"стрелец",3],
+["algedi","альгеди",20.3008,-12.545,3.57,"козерог",2],["dabih","дабих",20.3502,-14.781,3.08,"козерог",3],
+["nashira","нашира",21.6681,-16.662,3.69,"козерог",0],["denebalgedi","денеб альгеди",21.7840,-16.127,2.85,"козерог",0],
+["tcap","тета козерога",21.0988,-17.233,4.07,"козерог",0],["zcap","дзета козерога",21.4444,-22.411,3.74,"козерог",2],
+["ocap","омега козерога",20.8637,-26.919,4.11,"козерог",4],["pscap","пси козерога",20.7680,-25.271,4.13,"козерог",2],
+["sadalsuud","садальсууд",21.5259,-5.571,2.90,"водолей",2],["sadalmelik","садальмелик",22.0964,-.320,2.95,"водолей",2],
+["skat","скат",22.9108,-15.821,3.27,"водолей",0],["zaqr","дзета водолея",22.4808,-.020,3.65,"водолей",2],
+["gaqr","гамма водолея",22.3609,-1.387,3.86,"водолей",0],["eaqr","эта водолея",22.5893,-.117,4.02,"водолей",1],
+["laqr","лямбда водолея",22.8766,-7.580,3.73,"водолей",4],
+["alrescha","альреша",2.0341,2.764,3.82,"рыбы",0],["epsc","эта рыб",1.5247,15.346,3.62,"рыбы",2],
+["gpsc","гамма рыб",23.2861,3.282,3.70,"рыбы",2],["opsc","омега рыб",23.9886,6.863,4.01,"рыбы",2],
+["ipsc","йота рыб",23.6657,5.626,4.13,"рыбы",2],["tpsc","тета рыб",23.4662,6.379,4.27,"рыбы",3],
+["hamal","хамаль",2.1195,23.462,2.00,"овен",3],["sheratan","шератан",1.9107,20.808,2.64,"овен",0],
+["mesarthim","мезартим",1.8922,19.294,3.88,"овен",1],["ari41","41 овна",2.8331,27.261,3.63,"овен",1],
+["acubens","акубенс",8.9747,11.858,4.25,"рак",3],["altarf","альтарф",8.2752,9.186,3.53,"рак",3],
+["asellusb","аселлюс бореалис",8.7214,21.469,4.66,"рак",3],["asellusa","аселлюс аустралис",8.7447,18.154,3.94,"рак",3],
+["icnc","йота рака",8.7783,28.760,4.02,"рак",2],
+["canopus","канопус",6.3992,-52.696,-.62,"киль",2],["achernar","ахернар",1.6286,-57.237,.45,"эридан",1],
+["rigilkent","ригиль кентаурус",14.6600,-60.834,-.01,"центавр",2],["hadar","хадар",14.0637,-60.373,.61,"центавр",1],
+["acrux","акрукс",12.4433,-63.099,.77,"южный крест",1],["mimosa","мимоза",12.7953,-59.689,1.25,"южный крест",1],
+["gacrux","гакрукс",12.5194,-57.113,1.63,"южный крест",4],["dcru","дельта креста",12.2524,-58.749,2.79,"южный крест",1],
+["avior","авиор",8.3752,-59.510,1.86,"киль",3],["miaplacidus","миаплацидус",9.2200,-69.717,1.67,"киль",0],
+["atria","атрия",16.8111,-69.028,1.91,"южный треугольник",3],["peacock","павлин",20.4275,-56.735,1.94,"павлин",1],
+["alnair","альнаир",22.1372,-46.961,1.74,"журавль",1],["tiaki","тиаки",22.7111,-46.885,2.07,"журавль",4],
+["fomalhaut","фомальгаут",22.9608,-29.622,1.16,"южная рыба",0],["ankaa","анкаа",.4381,-42.306,2.40,"феникс",3],
+["diphda","дифда",.7265,-17.987,2.04,"кит",3],["menkar","менкар",3.0380,4.090,2.53,"кит",4],
+["mira","мира",2.3224,-2.978,3.50,"кит",4],["algol","альголь",3.1361,40.956,2.12,"персей",1],
+["mirfak","мирфак",3.4054,49.861,1.79,"персей",2],["almach","альмак",2.0650,42.330,2.10,"андромеда",3],
+["polaris","полярная",2.5303,89.264,1.97,"малая медведица",2],["kochab","кохаб",14.8451,74.156,2.08,"малая медведица",3],
+["pherkad","феркад",15.3455,71.834,3.05,"малая медведица",0],["yildun","йильдун",17.5369,86.586,4.35,"малая медведица",0],
+["eumi","эпсилон м. медведицы",16.7661,82.037,4.21,"малая медведица",2],["zumi","дзета м. медведицы",15.7343,77.794,4.29,"малая медведица",0],
+["alphcca","альфекка",15.5781,26.715,2.22,"северная корона",0],["rasalhague","расальхаг",17.5822,12.560,2.08,"змееносец",0],
+["rasalgethi","расальгети",17.2441,14.390,3.48,"геркулес",4],["sabik","сабик",17.1729,-15.725,2.43,"змееносец",0],
+["eltanin","эльтанин",17.9434,51.489,2.23,"дракон",3],["rastaban","растабан",17.5072,52.301,2.79,"дракон",2],
+["enif","эниф",21.7364,9.875,2.39,"пегас",3],["markab","маркаб",23.0794,15.205,2.49,"пегас",1],
+["scheat","шеат",23.0629,28.083,2.42,"пегас",4],["algenib","альгениб",.2206,15.184,2.83,"пегас",1],
+["alpheratz","альферац",.1398,29.090,2.06,"андромеда",1],["mirach","мирах",1.1622,35.621,2.06,"андромеда",4],
+["alderamin","альдерамин",21.3096,62.586,2.45,"цефей",0],["alfirk","альфирк",21.4776,70.561,3.23,"цефей",1],
+["errai","эррай",23.6558,77.632,3.21,"цефей",3]];
+var LINE_KEYS="betelgeuse bellatrix;bellatrix mintaka;mintaka alnilam;alnilam alnitak;alnitak betelgeuse;alnitak saiph;mintaka rigel;rigel saiph;betelgeuse meissa;alnilam hatysa;dubhe merak;merak phecda;phecda megrez;megrez alioth;alioth mizar;mizar alkaid;megrez dubhe;caph schedar;schedar gammacas;gammacas ruchbah;ruchbah segin;deneb sadr;sadr gienah;sadr dcyg;sadr albireo;vega zlyr;zlyr sheliak;sheliak sulafat;sulafat dlyr;dlyr zlyr;tarazed altair;altair alshain;altair daql;daql zaql;daql taql;daql laql;graffias dschubba;dschubba psco;dschubba ssco;ssco antares;antares tsco;tsco esco;esco msco;msco zsco;zsco etsco;etsco sargas;sargas isco;isco ksco;ksco shaula;shaula lesath;regulus etleo;etleo algieba;algieba adhafera;adhafera muleo;muleo epsleo;regulus chertan;chertan denebola;denebola zosma;zosma chertan;zosma algieba;aldebaran ttau;ttau gtau;gtau dtau;dtau etau;aldebaran ztau;etau elnath;gtau ltau;castor pollux;pollux wasat;wasat alhena;castor mebsuta;mebsuta tejat;tejat propus;wasat xgem;pollux kgem;mirzam sirius;sirius muliphein;muliphein wezen;wezen adhara;wezen aludra;adhara mirzam;procyon gomeisa;capella menkalinan;menkalinan taur;taur elnath;elnath iaur;iaur capella;arcturus izar;arcturus muphrid;izar dboo;dboo gboo;gboo arcturus;spica porrima;porrima auva;auva vindemiatrix;porrima zaniah;zaniah zavijava;spica heze;zubenelgenubi zubeneschamali;zubeneschamali glib;glib zubenelgenubi;zubenelgenubi slib;alnasl kausmedia;kausmedia kausaustralis;kausmedia kausborealis;kausborealis phisgr;phisgr nunki;nunki ascella;ascella tausgr;tausgr kausaustralis;ascella kausaustralis;algedi dabih;dabih pscap;pscap ocap;ocap zcap;zcap denebalgedi;denebalgedi nashira;nashira tcap;tcap algedi;sadalsuud sadalmelik;sadalmelik gaqr;gaqr zaqr;zaqr eaqr;sadalmelik skat;skat laqr;laqr sadalsuud;gpsc tpsc;tpsc ipsc;ipsc opsc;opsc gpsc;gpsc alrescha;alrescha epsc;hamal sheratan;sheratan mesarthim;hamal ari41;altarf asellusa;asellusa acubens;asellusa asellusb;asellusb icnc;acrux gacrux;mimosa dcru;rigilkent hadar;alnair tiaki;diphda mira;mira menkar;mirfak algol;alpheratz mirach;mirach almach;markab scheat;scheat alpheratz;alpheratz algenib;algenib markab;markab enif;alderamin alfirk;alfirk errai;errai alderamin;polaris yildun;yildun eumi;eumi zumi;zumi kochab;kochab pherkad;pherkad zumi;rasalhague sabik;sabik rasalgethi;eltanin rastaban";
+var SIDX={};STARS.forEach(function(s,i){SIDX[s[0]]=i;});
+var LINES=LINE_KEYS.split(';').map(function(p){var a=p.split(' ');return [SIDX[a[0]],SIDX[a[1]]];}).filter(function(p){return p[0]!=null&&p[1]!=null;});
+var CONS={};STARS.forEach(function(s,i){(CONS[s[5]]=CONS[s[5]]||[]).push(i);});
+var STAR_COL=['#ffffff','#bcd4ff','#ffe9b0','#ffc27a','#ff8f6b'];
+var ASP=[{a:0,n:'конъюнкция',s:'☌',c:'#f5c451',m:'слияние функций: две энергии работают как одна.'},{a:60,n:'секстиль',s:'⚹',c:'#35e0f0',m:'возможность: лёгкий канал, который нужно использовать.'},{a:90,n:'квадрат',s:'□',c:'#ff5a4d',m:'напряжение роста: трение, которое требует действия.'},{a:120,n:'трин',s:'△',c:'#4ade80',m:'лёгкий ток: талант, который течёт сам собой.'},{a:180,n:'оппозиция',s:'☍',c:'#ff3d8a',m:'полярность: зеркало и баланс между полюсами.'}];
+var HOUSES=['я и тело','ресурсы и ценности','общение и ближнее','дом и корни','творчество и дети','труд и здоровье','партнёрство','кризис и чужое','дальнее и смысл','карьера и статус','друзья и идеи','уединение и итог'];
+var CITIES=[['воронеж',51.66,39.20,3],['москва',55.75,37.62,3],['санкт-петербург',59.94,30.31,3],['новосибирск',55.03,82.92,7],['екатеринбург',56.84,60.65,5],['казань',55.79,49.12,3],['сочи',43.60,39.73,3],['калининград',54.71,20.51,2],['минск',53.90,27.57,3],['киев',50.45,30.52,2],['алматы',43.24,76.95,5],['берлин',52.52,13.40,1],['лондон',51.51,-.13,0],['нью-йорк',40.71,-74.01,-5],['сидней',-33.87,151.21,10]];
+var PHASES=['новолуние','растущий серп','первая четверть','растущая горбатая','полнолуние','убывающая горбатая','последняя четверть','убывающий серп'];
+var MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var PALS={
+ night:{bg0:'#04060f',bg1:'#0b1430',star:null,line:'#4a6bb5',con:'#7fb0ff',ecl:'#f5c451',grid:'#22315e',txt:'#9fb2e0',hor:'#35e0f0',mw:'#8fa8ff'},
+ atlas:{bg0:'#f7f1e0',bg1:'#e6d8ba',star:'#2a2416',line:'#a8926a',con:'#8a6f3f',ecl:'#b45309',grid:'#d8c9a6',txt:'#6d6349',hor:'#0e7490',mw:'#c9b489'},
+ neon:{bg0:'#03030a',bg1:'#0a0320',star:'#e8faff',line:'#ff3d8a',con:'#35e0f0',ecl:'#c6ff3d',grid:'#241a44',txt:'#9de8ff',hor:'#ff3d8a',mw:'#5b2ea8'},
+ infra:{bg0:'#0d0403',bg1:'#2a0a06',star:'#ffd9a0',line:'#ff5a4d',con:'#ff9d2e',ecl:'#ffe066',grid:'#40140e',txt:'#ffb98a',hor:'#ff5a4d',mw:'#7a2412'}};
+
+/* ================= астрономия ================= */
+function n360(x){return ((x%360)+360)%360;}
+function jd(y,m,d,h){if(m<=2){y--;m+=12;}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+(h||0)/24;}
+function Tj(j){return (j-2451545)/36525;}
+function jdToDate(j){var z=Math.floor(j+.5),f=j+.5-z,A=z;if(z>=2299161){var al=Math.floor((z-1867216.25)/36524.25);A=z+1+al-Math.floor(al/4);}
+ var B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),E=Math.floor((B-D)/30.6001);
+ var day=B-D-Math.floor(30.6001*E)+f,mo=E<14?E-1:E-13,yr=mo>2?C-4716:C-4715;
+ var dd=Math.floor(day),hh=(day-dd)*24;return {y:yr,m:mo,d:dd,h:hh};}
+function sunLon(j){var T=Tj(j),L0=n360(280.46646+36000.76983*T+.0003032*T*T),M=n360(357.52911+35999.05029*T-.0001537*T*T)*D2R;
+ var C=(1.914602-.004817*T-.000014*T*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);return n360(L0+C);}
+function moonLonLat(j){var T=Tj(j),T2=T*T,T3=T2*T,T4=T3*T;
+ var Lp=n360(218.3164477+481267.88123421*T-.0015786*T2+T3/538841-T4/65194000);
+ var D=n360(297.8501921+445267.1114034*T-.0018819*T2+T3/545868-T4/113065000)*D2R;
+ var M=n360(357.5291092+35999.0502909*T-.0001536*T2+T3/24490000)*D2R;
+ var Mp=n360(134.9633964+477198.8675055*T+.0087414*T2+T3/69699-T4/14712000)*D2R;
+ var F=n360(93.272095+483202.0175233*T-.0036539*T2-T3/3526000+T4/863310000)*D2R;
+ var E=1-.002516*T-.0000074*T2,sl=0,sb=0,i,t,e;
+ for(i=0;i<LT.length;i++){t=LT[i];e=Math.abs(t[1])===1?E:(Math.abs(t[1])===2?E*E:1);sl+=t[4]*e*Math.sin(t[0]*D+t[1]*M+t[2]*Mp+t[3]*F);}
+ for(i=0;i<BT.length;i++){t=BT[i];e=Math.abs(t[1])===1?E:(Math.abs(t[1])===2?E*E:1);sb+=t[4]*e*Math.sin(t[0]*D+t[1]*M+t[2]*Mp+t[3]*F);}
+ var A1=n360(119.75+131.849*T)*D2R,A2=n360(53.09+479264.29*T)*D2R,A3=n360(313.45+481266.484*T)*D2R;
+ sl+=3958*Math.sin(A1)+1962*Math.sin((Lp-F)*D2R)+318*Math.sin(A2);
+ sb+=-2235*Math.sin(Lp*D2R)+382*Math.sin(A3)+175*Math.sin(A1-F)+175*Math.sin(A1+F)+127*Math.sin((Lp-Mp)*D2R)-115*Math.sin((Lp+Mp)*D2R);
+ return [n360(Lp+sl/1e6),sb/1e6];}
+function helio(nm,j){var T=Tj(j),b=EL[nm];
+ var a=b[0]+b[6]*T,e=b[1]+b[7]*T,I=(b[2]+b[8]*T)*D2R,L=b[3]+b[9]*T,pe=b[4]+b[10]*T,no=b[5]+b[11]*T;
+ var M=n360(L-pe),Mr=(((M+180)%360)-180)*D2R,E=Mr,i;
+ for(i=0;i<10;i++)E=E-(E-e*Math.sin(E)-Mr)/(1-e*Math.cos(E));
+ var xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+ var w=(pe-no)*D2R,O=no*D2R,cw=Math.cos(w),sw=Math.sin(w),co=Math.cos(O),so=Math.sin(O),ci=Math.cos(I),si=Math.sin(I);
+ return [(cw*co-sw*so*ci)*xp+(-sw*co-cw*so*ci)*yp,(cw*so+sw*co*ci)*xp+(-sw*so+cw*co*ci)*yp,sw*si*xp+cw*si*yp];}
+function planetLon(nm,j){var p=helio(nm,j),e=helio('earth',j),x=p[0]-e[0],y=p[1]-e[1],z=p[2]-e[2];
+ return [n360(Math.atan2(y,x)*R2D+PREC*Tj(j)),Math.atan2(z,Math.sqrt(x*x+y*y))*R2D];}
+function nodeLon(j){var T=Tj(j);return n360(125.04452-1934.136261*T+.0020708*T*T+T*T*T/450000);}
+function gmst(j){var T=Tj(j);return n360(280.46061837+360.98564736629*(j-2451545)+.000387933*T*T-T*T*T/38710000);}
+function ascMc(j,lat,lon){var th=n360(gmst(j)+lon)*D2R,ph=lat*D2R;
+ return [n360(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(EPS)+Math.tan(ph)*Math.sin(EPS)))*R2D),n360(Math.atan2(Math.sin(th),Math.cos(th)*Math.cos(EPS))*R2D)];}
+function eq2ecl(raH,dec){var a=raH*15*D2R,d=dec*D2R;
+ var b=Math.asin(Math.sin(d)*Math.cos(EPS)-Math.cos(d)*Math.sin(EPS)*Math.sin(a));
+ var l=n360(Math.atan2(Math.sin(a)*Math.cos(EPS)+Math.tan(d)*Math.sin(EPS),Math.cos(a))*R2D);return [l,b*R2D];}
+function ecl2eq(l,b){var L=l*D2R,B=b*D2R;
+ var d=Math.asin(Math.sin(B)*Math.cos(EPS)+Math.cos(B)*Math.sin(EPS)*Math.sin(L));
+ var a=n360(Math.atan2(Math.sin(L)*Math.cos(EPS)-Math.tan(B)*Math.sin(EPS),Math.cos(L))*R2D);return [a/15,d*R2D];}
+function altaz(raH,dec,lst,lat){var H=(lst-raH*15)*D2R,d=dec*D2R,ph=lat*D2R;
+ var alt=Math.asin(clamp(Math.sin(d)*Math.sin(ph)+Math.cos(d)*Math.cos(ph)*Math.cos(H),-1,1));
+ var az=n360(Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(ph)-Math.cos(d)*Math.sin(ph)*Math.cos(H))*R2D);
+ return [alt*R2D,az];}
+function gal2eq(l,b){l*=D2R;b*=D2R;var na=192.85948*D2R,nd=27.12825*D2R,ln=122.93192*D2R;
+ var d=Math.asin(clamp(Math.sin(b)*Math.sin(nd)+Math.cos(b)*Math.cos(nd)*Math.cos(ln-l),-1,1));
+ var a=na+Math.atan2(Math.cos(b)*Math.sin(ln-l),Math.sin(b)*Math.cos(nd)-Math.cos(b)*Math.sin(nd)*Math.cos(ln-l));
+ return [n360(a*R2D)/15,d*R2D];}
+function spd(f,j){var a=f(j-.5),b=f(j+.5);return (((b-a+180)%360)+360)%360-180;}
+function signOf(l){return Math.floor(n360(l)/30);}
+function degStr(l){var s=signOf(l),d=n360(l)-30*s,dg=Math.floor(d),mn=Math.floor((d-dg)*60);return SIGNS[s].g+' '+SIGNS[s].n+' '+dg+'°'+String(mn).padStart(2,'0')+'′';}
+function bodies(j){var out=[],i,sl=sunLon(j);
+ out.push({k:'sun',lon:sl,lat:0,sp:spd(sunLon,j)});
+ var ml=moonLonLat(j);out.push({k:'moon',lon:ml[0],lat:ml[1],sp:spd(function(x){return moonLonLat(x)[0];},j)});
+ ['mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'].forEach(function(nm){
+  var p=planetLon(nm,j);out.push({k:nm,lon:p[0],lat:p[1],sp:spd(function(x){return planetLon(nm,x)[0];},j)});});
+ out.push({k:'node',lon:nodeLon(j),lat:0,sp:spd(nodeLon,j)});
+ out.forEach(function(b){var p=PL.filter(function(x){return x.k===b.k;})[0];b.n=p.n;b.g=p.g;b.c=p.c;b.f=p.f;b.sign=signOf(b.lon);b.retro=b.sp<0;b.house=null;
+  var eq=ecl2eq(b.lon,b.lat);b.ra=eq[0];b.dec=eq[1];});
+ return out;}
+function aspects(pts,orb){var out=[],i,k,a;
+ for(i=0;i<pts.length;i++)for(k=i+1;k<pts.length;k++){var df=Math.abs(pts[i].lon-pts[k].lon);df=Math.min(df,360-df);
+  for(a=0;a<ASP.length;a++){var o=Math.abs(df-ASP[a].a),lim=ASP[a].a===60?orb*2/3:orb;if(o<=lim){out.push({a:pts[i],b:pts[k],asp:ASP[a],orb:o});break;}}}
+ out.sort(function(x,y){return x.orb-y.orb;});return out;}
+var MW=(function(){var p=[];for(var l=0;l<=360;l+=4){var e=gal2eq(l,0);p.push(e);}return p;})();
+var ECLPTS=(function(){var p=[];for(var l=0;l<=360;l+=3){p.push(ecl2eq(l,0));}return p;})();
+
+/* ================= состояние ================= */
+var DEF={birth:'1990-07-15',time:'12:00',offset:3,houses:'whole',orb:6,detail:'full',timeUnknown:false,showSteps:true,showStars:true};
+var st=Object.assign({},DEF,store.get(K.state,{}));
+var SDEF={proj:'horizon',city:'воронеж',lat:51.66,lon:39.2,mag:4.5,size:1,glow:.6,labels:1,twinkle:.5,zoom:1,pal:'night',con:true,conName:true,ecl:true,planets:true,grid:false,mw:true,horizon:true,speed:60,shift:0,playing:false,ambience:false,ambVol:.25};
+var SKY=Object.assign({},SDEF,store.get(K.sky,{}));
+SKY.dirty=true;SKY.panX=0;SKY.panY=0;SKY.pick=null;SKY.hover=null;
+function sanitize(){
+ if(typeof st.birth!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(st.birth))st.birth=DEF.birth;
+ if(typeof st.time!=='string'||!/^\d{2}:\d{2}$/.test(st.time))st.time=DEF.time;
+ st.offset=clamp(+st.offset||3,-12,14);
+ if(st.houses!=='whole'&&st.houses!=='equal')st.houses='whole';
+ st.orb=[3,6,8].indexOf(+st.orb)>=0?+st.orb:6;
+ if(st.detail!=='full'&&st.detail!=='short')st.detail='full';
+ st.timeUnknown=!!st.timeUnknown;st.showSteps=!!st.showSteps;st.showStars=!!st.showStars;
+ if(['horizon','equ','ecl'].indexOf(SKY.proj)<0)SKY.proj='horizon';
+ SKY.lat=clamp(+SKY.lat||51.66,-89,89);SKY.lon=clamp(+SKY.lon||39.2,-180,180);
+ SKY.mag=clamp(+SKY.mag||4.5,.5,5);SKY.size=clamp(+SKY.size||1,.5,3);SKY.glow=clamp(+SKY.glow,0,1);
+ SKY.labels=clamp(Math.round(+SKY.labels||0),0,3);SKY.twinkle=clamp(+SKY.twinkle,0,1);SKY.zoom=clamp(+SKY.zoom||1,.6,4);
+ if(!PALS[SKY.pal])SKY.pal='night';SKY.speed=clamp(+SKY.speed||60,1,600);SKY.shift=clamp(+SKY.shift||0,-720,720);
+ SKY.ambVol=clamp(+SKY.ambVol||.25,0,1);SKY.playing=false;}
+sanitize();
+var R=null;
+function saveState(){store.set(K.state,st);}
+function saveSky(){var o={};Object.keys(SDEF).forEach(function(k){o[k]=SKY[k];});o.playing=false;store.set(K.sky,o);}
+function natalJD(){var p=st.birth.split('-'),Y=+p[0],M=+p[1],D=+p[2];
+ var tm=st.time.split(':'),h=+tm[0]+(+tm[1])/60;return jd(Y,M,D,h-st.offset);}
+function skyJD(){return natalJD()+SKY.shift/1440;}
+function compute(){var p=st.birth.split('-'),Y=+p[0],M=+p[1],D=+p[2];
+ var dt=new Date(Y,M-1,D);if(Y<100)dt.setFullYear(Y);
+ if(dt.getFullYear()!==Y||dt.getMonth()!==M-1||dt.getDate()!==D)return null;
+ var j=natalJD(),bs=bodies(j),asc=null,mc=null,lst=null;
+ if(!st.timeUnknown){var am=ascMc(j,st.lat||SKY.lat,st.lon||SKY.lon);asc=am[0];mc=am[1];lst=n360(gmst(j)+SKY.lon);
+  var asg=signOf(asc);bs.forEach(function(b){b.house=st.houses==='whole'?((b.sign-asg)%12+12)%12+1:Math.floor(n360(b.lon-asc)/30)+1;});}
+ var elong=n360(bs[1].lon-bs[0].lon),illum=(1-Math.cos(elong*D2R))/2,ph=PHASES[Math.floor(n360(elong+22.5)/45)];
+ var pts=bs.slice();if(asc!=null){pts.push({k:'asc',n:'асцендент',g:'Asc',lon:asc,c:'#f5c451'});pts.push({k:'mc',n:'MC',g:'MC',lon:mc,c:'#b18cff'});}
+ var asp=aspects(pts,st.orb);
+ var T=Tj(j),stars=[];STARS.forEach(function(s){var e=eq2ecl(s[2],s[3]);var l=n360(e[0]+PREC*T);stars.push({n:s[1],lon:l,lat:e[1],con:s[5],mag:s[4]});});
+ var conj=[];stars.forEach(function(s){if(s.mag>3.6)return;pts.forEach(function(b){var d=Math.abs(s.lon-b.lon);d=Math.min(d,360-d);if(d<=2)conj.push({star:s.n,body:b.n,orb:d});});});
+ conj.sort(function(a,b){return a.orb-b.orb;});
+ var now=new Date(),jn=jd(now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours()+now.getMinutes()/60+now.getTimezoneOffset()/60);
+ var tb=bodies(jn),trans=[];
+ tb.forEach(function(t){bs.forEach(function(nb){var df=Math.abs(t.lon-nb.lon);df=Math.min(df,360-df);
+  for(var a=0;a<ASP.length;a++){var o=Math.abs(df-ASP[a].a),lim=ASP[a].a===60?st.orb*2/3:st.orb;if(o<=lim){trans.push({t:t,nb:nb,asp:ASP[a],orb:o});break;}}});});
+ trans.sort(function(a,b){return a.orb-b.orb;});
+ var elc={'огонь':0,'земля':0,'воздух':0,'вода':0};bs.forEach(function(b){if(b.k!=='node')elc[SIGNS[b.sign].el]++;});
+ return {Y:Y,M:M,D:D,j:j,T:Tj(j),bs:bs,asc:asc,mc:mc,lst:lst,elong:elong,illum:illum,phase:ph,asp:asp,stars:stars,conj:conj,trans:trans.slice(0,16),elc:elc,now:now};}
+
+/* ================= озвучка ================= */
+var voiceOn=!!store.get(K.voice,true);
+var vcfg=Object.assign({rate:1,pitch:1,vol:1,voice:'',auto:false},store.get(K.vcfg,{}));
+function clampCfg(){vcfg.rate=clamp(isFinite(+vcfg.rate)?+vcfg.rate:1,.6,1.6);vcfg.pitch=clamp(isFinite(+vcfg.pitch)?+vcfg.pitch:1,.6,1.4);
+ vcfg.vol=clamp(isFinite(+vcfg.vol)?+vcfg.vol:1,0,1);vcfg.auto=!!vcfg.auto;vcfg.voice=typeof vcfg.voice==='string'?vcfg.voice:'';}
+clampCfg();
+function saveVoice(){store.set(K.voice,voiceOn);store.set(K.vcfg,vcfg);}
+var PRON=[[/\bJD\b/g,'юлианский день'],[/\bMC\b/g,'эм си'],[/\bAsc\b/g,'асцендент'],[/\bLST\b/g,'звёздное время'],[/\bRA\b/g,'прямое восхождение'],[/\bUTC\b/gi,'ют си'],
+[/json/gi,'джейсон'],[/txt/gi,'ти икс ти'],[/png/gi,'пи эн джи'],[/pwa/gi,'пэ вэ а'],[/favicon/gi,'фавикон'],
+[/anti-ai shield/gi,'анти ии шилд'],[/ancf-hue\.github\.io/gi,'каталог анти ии шилд'],
+[/℞/g,' ретроградный '],[/☌/g,' конъюнкция '],[/⚹/g,' секстиль '],[/□/g,' квадрат '],[/△/g,' трин '],[/☍/g,' оппозиция '],
+[/°/g,' градусов '],[/′/g,' минут '],[/±/g,' плюс минус '],[/→/g,' затем '],[/·/g,', '],[/—/g,', '],[/%/g,' процентов'],[/\+/g,' плюс '],[/=/g,' равно ']];
+var HAS_UP=false;try{new RegExp('\\p{Extended_Pictographic}','u');HAS_UP=true;}catch(e){}
+function stripSym(s){s=String(s==null?'':s);
+ if(HAS_UP){try{return s.replace(/\p{Extended_Pictographic}/gu,'').replace(/[\u2600-\u27BF\u2B00-\u2BFF]/g,'');}catch(e){}}
+ try{return s.replace(/[\u2600-\u27BF\uFE0F]/g,'').replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g,'');}catch(e){return s;}}
+var Voice={
+ sup:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),
+ voices:[],all:[],voice:null,q:[],busy:false,key:null,wd:null,rt:null,capT:null,_gen:0,_live:[],_wired:false,_poll:0,
+ init:function(){
+  if(!this.sup){$('voiceBtn').disabled=true;$('voiceCfgBtn').disabled=true;$('vStat').innerHTML='браузер не поддерживает синтез речи. текст можно скачать кнопкой .txt.';this.chip();return;}
+  var self=this;
+  var pick=function(){
+   var all=[];try{all=window.speechSynthesis.getVoices()||[];}catch(e){all=[];}
+   self.all=all;
+   var ru=all.filter(function(v){return v&&(/^ru/i.test(v.lang||'')||/russian|русск/i.test(v.name||''));});
+   ru.sort(function(a,b){return (b.localService?1:0)-(a.localService?1:0);});
+   self.voices=ru.length?ru:all;
+   var saved=null;
+   if(vcfg.voice){saved=self.voices.filter(function(v){return v.name===vcfg.voice;})[0]||null;if(!saved){vcfg.voice='';saveVoice();}}
+   self.voice=saved||self.voices[0]||null;
+   self.fill();self.stat();self.chip();};
+  pick();
+  try{window.speechSynthesis.onvoiceschanged=pick;}catch(e){}
+  if(!this._poll){this._poll=1;var n=0;(function poll(){pick();if(!self.all.length&&n++<40)setTimeout(poll,250);else self._poll=0;})();}
+  if(!this._wired){this._wired=true;this.wire();}
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){window.addEventListener(ev,function(){self.warm();},{once:true,passive:true});});
+  this.sync();this.chip();},
+ warm:function(){if(!this.sup)return;try{window.speechSynthesis.resume();}catch(e){}},
+ stat:function(){var ru=this.all.filter(function(v){return /^ru/i.test(v.lang||'');}).length;
+  var s='движок: <b>есть</b> · голосов: '+this.all.length+' · русских: '+ru+'<br>выбран: '+(this.voice?esc(this.voice.name)+' ('+esc(this.voice.lang)+(this.voice.localService?', офлайн':', онлайн')+')':'<i>системный по умолчанию</i>');
+  if(!this.all.length)s+='<br><i>список пуст — нажмите «проверить голос»</i>';
+  $('vStat').innerHTML=s;},
+ chip:function(){var c=$('chipVoice');if(!c)return;
+  if(!this.sup){c.className='chip hs bad';c.innerHTML='голос <b>нет</b>';return;}
+  var n=this.all.length;c.className='chip hs'+(n?' ok':'');c.innerHTML='голос <b>'+(voiceOn?(n||'авто'):'выкл')+'</b>';},
+ fill:function(){var s=$('voiceSelect');if(!s)return;
+  var h='<option value="">авто (первый доступный)</option>';
+  this.voices.forEach(function(v){h+='<option value="'+esc(v.name)+'">'+esc(v.name+' · '+v.lang+(v.localService?' · офлайн':' · онлайн'))+'</option>';});
+  s.innerHTML=h;s.value=vcfg.voice||'';},
+ wire:function(){var r=$('voiceRate'),v=$('voiceVol'),p=$('voicePitch'),s=$('voiceSelect'),a=$('voiceAuto');
+  r.value=vcfg.rate;$('rateVal').textContent=(+vcfg.rate).toFixed(2);
+  v.value=vcfg.vol;$('volVal').textContent=(+vcfg.vol).toFixed(2);
+  p.value=vcfg.pitch;$('pitchVal').textContent=(+vcfg.pitch).toFixed(2);a.checked=vcfg.auto;
+  r.oninput=function(){vcfg.rate=+r.value;$('rateVal').textContent=(+r.value).toFixed(2);saveVoice();};
+  v.oninput=function(){vcfg.vol=+v.value;$('volVal').textContent=(+v.value).toFixed(2);saveVoice();};
+  p.oninput=function(){vcfg.pitch=+p.value;$('pitchVal').textContent=(+p.value).toFixed(2);saveVoice();};
+  a.onchange=function(){vcfg.auto=a.checked;saveVoice();};
+  s.onchange=function(){vcfg.voice=s.value;saveVoice();Voice.voice=Voice.voices.filter(function(x){return x.name===s.value;})[0]||Voice.voices[0]||null;Voice.stat();};},
+ norm:function(t){t=stripSym(t);for(var i=0;i<PRON.length;i++){try{t=t.replace(PRON[i][0],PRON[i][1]);}catch(e){}}return t.replace(/\s+/g,' ').trim();},
+ chunks:function(t){t=String(t||'').trim();if(!t)return [];
+  var parts=t.match(/[^.!?;]+[.!?;]?/g)||[t],out=[],buf='';
+  for(var i=0;i<parts.length;i++){var p=parts[i];
+   while(p.length>170){var c=p.lastIndexOf(',',170);if(c<70)c=p.lastIndexOf(' ',170);if(c<70)c=170;
+    if(buf){out.push(buf.trim());buf='';}out.push(p.slice(0,c+1).trim());p=p.slice(c+1).trim();}
+   if((buf+p).length>170){if(buf)out.push(buf.trim());buf=p;}else buf+=p;}
+  if(buf.trim())out.push(buf.trim());return out.length?out:[t];},
+ say:function(t,o){if(!this.sup||!voiceOn)return;o=o||{};
+  var c=this.norm(t);if(!c)return;var k=o.key||c;
+  if(o.key==='summary'){for(var i=0;i<this.q.length;i++)if(this.q[i].key===k&&this.q[i].full===c)return;}
+  var it={key:k,full:c,ch:this.chunks(c),ci:0,gen:0};
+  if(o.priority==='high'){this.stop();it.gen=this._gen;this.q.unshift(it);}
+  else{it.gen=this._gen;this.q.push(it);if(this.q.length>5)this.q.splice(1,1);}
+  this.drain();},
+ drain:function(){if(this.busy||!this.q.length||!this.sup)return;
+  var it=this.q[0];
+  if(it.gen!==this._gen){this.q.shift();this.drain();return;}
+  if(it.ci>=it.ch.length){this.q.shift();this.drain();return;}
+  var tx=it.ch[it.ci],self=this,gen=it.gen,fin=false;
+  this.busy=true;this.key=it.key;this.cap(tx);$('voiceBtn').classList.add('live');
+  var done=function(){if(fin)return;fin=true;
+   if(self._gen!==gen)return;
+   clearTimeout(self.wd);clearInterval(self.rt);self.wd=null;self.rt=null;self.busy=false;
+   if(self.q[0]!==it)return;
+   it.ci++;if(it.ci>=it.ch.length){self.q.shift();self.key=null;self.capSoon();}
+   self.drain();};
+  try{
+   window.speechSynthesis.resume();
+   var u=new SpeechSynthesisUtterance(tx);
+   if(this.voice){u.voice=this.voice;u.lang=this.voice.lang||'ru-RU';}else u.lang='ru-RU';
+   u.rate=vcfg.rate;u.pitch=vcfg.pitch;u.volume=vcfg.vol;
+   this._live.push(u);
+   var rel=function(){var i=self._live.indexOf(u);if(i>=0)self._live.splice(i,1);};
+   u.onend=function(){rel();done();};
+   u.onerror=function(e){rel();if(window.console)console.warn('speech:',e&&e.error);done();};
+   window.speechSynthesis.speak(u);
+   var words=tx.split(/\s+/).length,budget=Math.max(7000,words*700/Math.max(.5,vcfg.rate)+5000),t0=Date.now();
+   var arm=function(){self.wd=setTimeout(function(){if(fin)return;
+    var sp=false;try{sp=window.speechSynthesis.speaking||window.speechSynthesis.pending;}catch(e){}
+    if(!sp){done();return;}
+    if(Date.now()-t0>budget*3){try{window.speechSynthesis.cancel();}catch(e){}done();return;}
+    arm();},budget);};
+   arm();
+   this.rt=setInterval(function(){try{if(window.speechSynthesis.paused)window.speechSynthesis.resume();}catch(e){}},5000);
+  }catch(e){done();}},
+ stop:function(){this.key=null;this._gen++;
+  if(this.sup){try{window.speechSynthesis.cancel();}catch(e){}}
+  clearTimeout(this.wd);clearInterval(this.rt);this.wd=null;this.rt=null;
+  this.busy=false;this.q=[];this._live.length=0;this.capHide();$('voiceBtn').classList.remove('live');},
+ cap:function(t){clearTimeout(this.capT);$('capText').textContent=t;$('caption').hidden=false;},
+ capSoon:function(){var s=this;clearTimeout(this.capT);this.capT=setTimeout(function(){if(!s.busy&&!s.q.length)s.capHide();},700);},
+ capHide:function(){$('caption').hidden=true;$('voiceBtn').classList.remove('live');},
+ toggle:function(){voiceOn=!voiceOn;if(!voiceOn)this.stop();saveVoice();this.sync();this.chip();
+  if(voiceOn)this.say('Озвучка включена. Звёздная карта считается по открытым астрономическим формулам.',{priority:'high'});else toast('озвучка выключена','warn');},
+ sync:function(){var b=$('voiceBtn');if(!b)return;
+  $('icoVoiceOn').hidden=!voiceOn;$('icoVoiceOff').hidden=voiceOn;b.setAttribute('aria-pressed',String(voiceOn));}};
+function speak(t,o){Voice.say(t,o);}
+var autoT=null;function scheduleAuto(){if(!vcfg.auto||!voiceOn)return;clearTimeout(autoT);autoT=setTimeout(function(){speak(summarySpeech(),{priority:'high',key:'summary'});},1400);}
+
+/* ================= тексты ================= */
+function bodySpeech(b){var s=SIGNS[b.sign];return b.n+' в знаке '+s.n+', '+Math.floor(n360(b.lon)-30*b.sign)+' градусов.'+(b.retro?' Ретроградный.':'')+(b.house?' Дом '+b.house+'.':'')+' Традиция: '+b.f+' через стиль '+s.st+'.';}
+function summarySpeech(){if(!R)return 'Введите корректную дату рождения.';
+ var L=['Натальная карта на '+R.D+' '+MONTHS[R.M-1]+' '+R.Y+' года.'];
+ R.bs.slice(0,3).forEach(function(b){L.push(bodySpeech(b));});
+ if(R.asc!=null)L.push('Асцендент '+degStr(R.asc)+'. Середина неба '+degStr(R.mc)+'.');else L.push('Время неизвестно, асцендент и дома не считаются.');
+ L.push('Луна: '+R.phase+', освещённость '+Math.round(R.illum*100)+' процентов.');
+ L.push('Астрология не является наукой и прогнозом.');return L.join(' ');}
+function posSpeech(){if(!R)return '';return 'Положения тел. '+R.bs.map(bodySpeech).join(' ');}
+function aspSpeech(){if(!R)return '';if(!R.asp.length)return 'Аспектов в заданном орбисе нет.';
+ return 'Аспекты. '+R.asp.slice(0,12).map(function(a){return a.a.n+' '+a.asp.n+' '+a.b.n+', орбис '+a.orb.toFixed(1)+' градуса. '+a.asp.m;}).join(' ');}
+function stepsSpeech(){if(!R)return '';var L=['Астрономия по шагам. Юлианский день '+R.j.toFixed(4)+'. T равно '+R.T.toFixed(6)+' столетия от эпохи J2000.'];
+ if(R.lst!=null)L.push('Местное звёздное время '+R.lst.toFixed(2)+' градуса. Асцендент '+degStr(R.asc)+'.');
+ L.push('Солнце по формуле Мееуса, луна по усечённому ряду из восьмидесяти членов, планеты по кеплеровым элементам с решением уравнения Кеплера методом Ньютона.');return L.join(' ');}
+function transSpeech(){if(!R)return '';if(!R.trans.length)return 'Транзитов в заданном орбисе нет.';
+ return 'Транзиты сегодня. '+R.trans.slice(0,8).map(function(t){return t.t.n+' '+t.asp.n+' натальный '+t.nb.n+', орбис '+t.orb.toFixed(1)+' градуса.';}).join(' ')+' Это геометрия неба, а не прогноз событий.';}
+function nstarsSpeech(){if(!R)return '';var L=['Звёзды в натале.'];
+ R.stars.filter(function(s){return s.mag<1.6;}).slice(0,10).forEach(function(s){L.push(s.n+' '+degStr(s.lon)+'.');});
+ if(R.conj.length)L.push('Соединения: '+R.conj.map(function(c){return c.star+' с '+c.body;}).join(', ')+'.');return L.join(' ');}
+function interpSpeech(){if(!R)return '';return 'Традиция толкования. '+R.bs.slice(0,6).map(bodySpeech).join(' ')+' Это культурная символика, а не диагноз.';}
+function refSpeech(){var L=['Справочник.'];PL.forEach(function(p){L.push(p.n+': '+p.f+'.');});return L.join(' ');}
+function formulasSpeech(){return 'Открытые формулы. Планеты по кеплеровым элементам: средняя аномалия, уравнение Кеплера, поворот орбиты, геоцентрическая долгота плюс прецессия. Высота светила: синус высоты равен синус склонения на синус широты плюс косинус склонения на косинус широты на косинус часового угла. Карта горизонта — стереографическая проекция от зенита. Асцендент из звёздного времени, широты и наклона эклиптики.';}
+function honestySpeech(){var L=['Честно о методе.'];Array.prototype.forEach.call($('honList').children,function(li){L.push(li.textContent.trim());});return L.join(' ');}
+function skySpeech(){var s=SKY,lst=n360(gmst(skyJD())+SKY.lon),bs=bodies(skyJD());
+ var d=jdToDate(skyJD()),hh=Math.floor(d.h),mm=Math.floor((d.h-hh)*60);
+ var L=['Звёздная карта. Проекция '+(SKY.proj==='horizon'?'горизонт':SKY.proj==='equ'?'всё небо':'зодиакальный пояс')+'. Место: широта '+SKY.lat.toFixed(2)+', долгота '+SKY.lon.toFixed(2)+'. Момент: '+d.d+' '+MONTHS[d.m-1]+' '+d.y+' года, '+hh+' часов '+mm+' минут по Гринвичу. Звёздное время '+lst.toFixed(1)+' градуса.'];
+ var vis=0;bs.forEach(function(b){var a=altaz(b.ra,b.dec,lst,SKY.lat);if(a[0]>0)vis++;});
+ L.push('Над горизонтом '+vis+' тел из '+bs.length+'.');
+ bs.slice(0,5).forEach(function(b){var a=altaz(b.ra,b.dec,lst,SKY.lat);
+  L.push(b.n+' в знаке '+SIGNS[b.sign].n+', высота '+a[0].toFixed(0)+' градусов, азимут '+a[1].toFixed(0)+' градусов'+(a[0]<0?', под горизонтом':'')+'.');});
+ var bright=STARS.filter(function(s){return s[4]<1;}).slice(0,6).map(function(s){return s[1];});
+ L.push('Яркие звёзды каталога: '+bright.join(', ')+'. Всего звёзд в каталоге '+STARS.length+'.');
+ L.push('Астрология не является наукой и прогнозом.');return L.join(' ');}
+function pickSpeech(p){if(!p)return '';
+ if(p.type==='star')return 'Звезда '+p.name+'. Созвездие '+p.con+'. Видимая величина '+p.mag.toFixed(2)+'. Прямое восхождение '+p.ra.toFixed(2)+' часа, склонение '+p.dec.toFixed(1)+' градуса. Высота над горизонтом '+p.alt.toFixed(1)+' градуса, азимут '+p.az.toFixed(0)+' градусов. '+(p.alt>0?'Видна над горизонтом.':'Сейчас под горизонтом.');
+ return 'Тело '+p.name+' в знаке '+SIGNS[signOf(p.lon)].n+', долгота '+Math.floor(n360(p.lon)%30)+' градусов. Высота '+p.alt.toFixed(1)+' градуса, азимут '+p.az.toFixed(0)+' градусов. '+(p.retro?'Ретроградное. ':'')+'Традиция: '+p.f+'.';}
+
+/* ================= звёздная карта ================= */
+var skyC=$('sky'),skyX=skyC.getContext('2d'),W=900,H=640,DPR=1,drawn=[],lastPlanetJD=-1,skyPlanets=[],twT=0;
+function skyResize(){var box=skyC.parentElement.getBoundingClientRect();
+ var w=Math.max(320,Math.round(box.width)),h=Math.round(clamp(w*0.7,340,700));
+ DPR=Math.min(devicePixelRatio||1,2);W=w;H=h;
+ skyC.width=Math.round(w*DPR);skyC.height=Math.round(h*DPR);skyC.style.height=h+'px';
+ skyX.setTransform(DPR,0,0,DPR,0,0);SKY.dirty=true;}
+function proj(raH,dec,lst){
+ var cx=W/2+SKY.panX,cy=H/2+SKY.panY,z=SKY.zoom;
+ if(SKY.proj==='horizon'){
+  var aa=altaz(raH,dec,lst,SKY.lat),alt=aa[0],az=aa[1];
+  if(alt<-2)return null;
+  var R0=Math.min(W,H)/2-26,r=R0*Math.tan(clamp((90-alt)/2,0,90)*D2R)*z;
+  return {x:cx-r*Math.sin(az*D2R),y:cy-r*Math.cos(az*D2R),alt:alt,az:az,vis:alt>=0};}
+ if(SKY.proj==='equ'){
+  var nx=(raH/12)-1,ny=-dec/90,sx=Math.min(W/2-16,H/2*1.6),sy=H/2-22;
+  return {x:cx+nx*sx*z,y:cy+ny*sy*z,alt:null,az:null,vis:true};}
+ var e=eq2ecl(raH,dec),nx2=(n360(e[0])/180)-1,ny2=-e[1]/38,sx2=W/2-18,sy2=H/2-30;
+ return {x:cx+nx2*sx2*z,y:cy+ny2*sy2*z,alt:null,az:null,vis:true,ecl:e};}
+function inView(p){return p&&p.x>-40&&p.x<W+40&&p.y>-40&&p.y<H+40;}
+function drawSky(){
+ var P=PALS[SKY.pal]||PALS.night,j=skyJD(),lst=n360(gmst(j)+SKY.lon),T=Tj(j),cx=W/2+SKY.panX,cy=H/2+SKY.panY;
+ drawn=[];
+ var g=skyX.createLinearGradient(0,0,0,H);g.addColorStop(0,P.bg0);g.addColorStop(1,P.bg1);
+ skyX.fillStyle=g;skyX.fillRect(0,0,W,H);
+ if(SKY.proj==='horizon'&&SKY.horizon){
+  var R0=(Math.min(W,H)/2-26)*SKY.zoom;
+  var gg=skyX.createRadialGradient(cx,cy,R0*.55,cx,cy,R0*1.02);
+  gg.addColorStop(0,'rgba(0,0,0,0)');gg.addColorStop(1,SKY.pal==='atlas'?'rgba(180,150,90,.22)':'rgba(53,224,240,.13)');
+  skyX.save();skyX.beginPath();skyX.arc(cx,cy,R0,0,6.2832);skyX.clip();skyX.fillStyle=gg;skyX.fillRect(0,0,W,H);skyX.restore();}
+ /* млечный путь */
+ if(SKY.mw){skyX.save();skyX.strokeStyle=P.mw;skyX.globalAlpha=SKY.pal==='atlas'?.3:.22;skyX.lineCap='round';
+  for(var pass=0;pass<2;pass++){skyX.lineWidth=pass?16:38;skyX.globalAlpha=(SKY.pal==='atlas'?.16:.12)*(pass?1.5:.8);
+   skyX.beginPath();var prev=null;
+   for(var i=0;i<MW.length;i++){var p=proj(MW[i][0],MW[i][1],lst);
+    if(!p||(SKY.proj==='horizon'&&!p.vis)){prev=null;continue;}
+    if(prev&&Math.abs(p.x-prev.x)>W*.45){prev=null;}
+    if(!prev){skyX.moveTo(p.x,p.y);}else skyX.lineTo(p.x,p.y);prev=p;}
+   skyX.stroke();}
+  skyX.restore();}
+ /* сетка */
+ if(SKY.grid){skyX.save();skyX.strokeStyle=P.grid;skyX.lineWidth=1;skyX.globalAlpha=.85;
+  if(SKY.proj==='horizon'){var R0g=(Math.min(W,H)/2-26)*SKY.zoom;
+   [30,60].forEach(function(a){var r=R0g*Math.tan((90-a)/2*D2R);skyX.beginPath();skyX.arc(cx,cy,r,0,6.2832);skyX.stroke();});
+   for(var az=0;az<360;az+=45){skyX.beginPath();skyX.moveTo(cx,cy);skyX.lineTo(cx-R0g*Math.sin(az*D2R),cy-R0g*Math.cos(az*D2R));skyX.stroke();}}
+  else{for(var rH=0;rH<24;rH+=2){skyX.beginPath();var pr=null;
+    for(var dd=-80;dd<=80;dd+=8){var p2=proj(rH,dd,lst);if(!p2){pr=null;continue;}if(!pr)skyX.moveTo(p2.x,p2.y);else skyX.lineTo(p2.x,p2.y);pr=p2;}skyX.stroke();}
+   for(var dc=-60;dc<=60;dc+=30){skyX.beginPath();var pr2=null;
+    for(var rh=0;rh<=24;rh+=.5){var p3=proj(rh,dc,lst);if(!p3){pr2=null;continue;}if(pr2&&Math.abs(p3.x-pr2.x)>W*.45){pr2=null;}if(!pr2)skyX.moveTo(p3.x,p3.y);else skyX.lineTo(p3.x,p3.y);pr2=p3;}skyX.stroke();}}
+  skyX.restore();}
+ /* эклиптика */
+ if(SKY.ecl){skyX.save();skyX.strokeStyle=P.ecl;skyX.lineWidth=1.6;skyX.globalAlpha=.9;skyX.setLineDash([7,5]);
+  skyX.beginPath();var pe=null;
+  for(var k=0;k<ECLPTS.length;k++){var pp=proj(ECLPTS[k][0],ECLPTS[k][1],lst);
+   if(!pp||(SKY.proj==='horizon'&&!pp.vis)){pe=null;continue;}
+   if(pe&&Math.abs(pp.x-pe.x)>W*.45){pe=null;}
+   if(!pe)skyX.moveTo(pp.x,pp.y);else skyX.lineTo(pp.x,pp.y);pe=pp;}
+  skyX.stroke();skyX.setLineDash([]);
+  for(var s=0;s<12;s++){var eq=ecl2eq(s*30+15,0),ps=proj(eq[0],eq[1],lst);
+   if(inView(ps)&&(SKY.proj!=='horizon'||ps.vis)){skyX.fillStyle=P.ecl;skyX.globalAlpha=.85;skyX.font='15px serif';skyX.textAlign='center';skyX.textBaseline='middle';skyX.fillText(SIGNS[s].g,ps.x,ps.y);}}
+  skyX.restore();}
+ /* созвездия */
+ var pos=[];
+ for(var i2=0;i2<STARS.length;i2++){var s2=STARS[i2];
+  var e2=eq2ecl(s2[2],s2[3]),l2=n360(e2[0]+PREC*T),eqd=ecl2eq(l2,e2[1]);
+  pos.push(proj(eqd[0],eqd[1],lst));}
+ if(SKY.con){skyX.save();skyX.strokeStyle=P.con;skyX.lineWidth=1;skyX.globalAlpha=SKY.pal==='atlas'?.55:.42;
+  skyX.beginPath();
+  LINES.forEach(function(L){var a=pos[L[0]],b=pos[L[1]];
+   if(!a||!b)return;if(SKY.proj==='horizon'&&(!a.vis||!b.vis))return;
+   if(Math.abs(a.x-b.x)>W*.45)return;
+   if(!inView(a)&&!inView(b))return;
+   skyX.moveTo(a.x,a.y);skyX.lineTo(b.x,b.y);});
+  skyX.stroke();skyX.restore();}
+ if(SKY.conName){skyX.save();skyX.fillStyle=P.txt;skyX.globalAlpha=.62;skyX.font='italic 11px -apple-system,Segoe UI,Arial';skyX.textAlign='center';
+  Object.keys(CONS).forEach(function(cn){var ids=CONS[cn],sx=0,sy=0,n=0;
+   ids.forEach(function(id){var p=pos[id];if(p&&inView(p)&&(SKY.proj!=='horizon'||p.vis)){sx+=p.x;sy+=p.y;n++;}});
+   if(n>=2)skyX.fillText(cn,sx/n,sy/n-14);});
+  skyX.restore();}
+ /* звёзды */
+ var lim=SKY.mag;
+ for(var i3=0;i3<STARS.length;i3++){var st3=STARS[i3],p3=pos[i3];
+  if(!p3||st3[4]>lim)continue;if(SKY.proj==='horizon'&&!p3.vis)continue;if(!inView(p3))continue;
+  var mag=st3[4],base=Math.max(.7,(5.4-mag)*.62)*SKY.size;
+  var tw=1+(RM?0:SKY.twinkle*.28*Math.sin(twT*1.7+i3*1.3));
+  var rr=base*tw,col=SKY.pal==='atlas'?P.star:STAR_COL[st3[6]||0];
+  if(SKY.glow>0){skyX.save();skyX.globalAlpha=.5*SKY.glow;skyX.fillStyle=col;skyX.shadowColor=col;skyX.shadowBlur=base*4.5*SKY.glow;
+   skyX.beginPath();skyX.arc(p3.x,p3.y,rr*1.15,0,6.2832);skyX.fill();skyX.restore();}
+  skyX.fillStyle=col;skyX.beginPath();skyX.arc(p3.x,p3.y,rr,0,6.2832);skyX.fill();
+  if(mag<.6&&SKY.glow>.2){skyX.save();skyX.strokeStyle=col;skyX.globalAlpha=.35*SKY.glow;skyX.lineWidth=1;
+   skyX.beginPath();skyX.moveTo(p3.x-rr*3.4,p3.y);skyX.lineTo(p3.x+rr*3.4,p3.y);skyX.moveTo(p3.x,p3.y-rr*3.4);skyX.lineTo(p3.x,p3.y+rr*3.4);skyX.stroke();skyX.restore();}
+  drawn.push({type:'star',x:p3.x,y:p3.y,r:Math.max(7,rr+4),name:st3[1],con:st3[5],mag:mag,ra:st3[2],dec:st3[3],alt:p3.alt,az:p3.az,idx:i3});
+  var showLab=SKY.labels===3||(SKY.labels===2&&mag<2.6)||(SKY.labels===1&&mag<1.3);
+  if(showLab){skyX.save();skyX.fillStyle=P.txt;skyX.globalAlpha=.9;skyX.font='11px -apple-system,Segoe UI,Arial';skyX.textAlign='left';skyX.textBaseline='middle';
+   skyX.fillText(st3[1],p3.x+rr+5,p3.y);skyX.restore();}}
+ /* планеты */
+ if(SKY.planets){
+  if(Math.abs(j-lastPlanetJD)>.01||!skyPlanets.length){skyPlanets=bodies(j);lastPlanetJD=j;}
+  skyPlanets.forEach(function(b){var p=proj(b.ra,b.dec,lst);if(!p||(SKY.proj==='horizon'&&!p.vis)||!inView(p))return;
+   skyX.save();skyX.fillStyle=b.c;skyX.shadowColor=b.c;skyX.shadowBlur=12;
+   skyX.beginPath();skyX.arc(p.x,p.y,4.6,0,6.2832);skyX.fill();skyX.restore();
+   skyX.save();skyX.strokeStyle=b.c;skyX.globalAlpha=.75;skyX.lineWidth=1.2;skyX.beginPath();skyX.arc(p.x,p.y,9,0,6.2832);skyX.stroke();skyX.restore();
+   skyX.fillStyle=b.c;skyX.font='16px serif';skyX.textAlign='center';skyX.textBaseline='middle';skyX.fillText(b.g,p.x,p.y-17);
+   skyX.fillStyle=P.txt;skyX.font='10px -apple-system,Segoe UI,Arial';skyX.fillText(b.n+(b.retro?' ℞':''),p.x,p.y+18);
+   drawn.push({type:'planet',x:p.x,y:p.y,r:14,name:b.n,g:b.g,lon:b.lon,lat:b.lat,ra:b.ra,dec:b.dec,alt:p.alt,az:p.az,retro:b.retro,f:b.f,sign:b.sign,k:b.k});});}
+ /* горизонт */
+ if(SKY.proj==='horizon'&&SKY.horizon){var Rh=(Math.min(W,H)/2-26)*SKY.zoom;
+  skyX.save();skyX.strokeStyle=P.hor;skyX.lineWidth=2;skyX.globalAlpha=.9;skyX.beginPath();skyX.arc(cx,cy,Rh,0,6.2832);skyX.stroke();
+  skyX.fillStyle=P.txt;skyX.font='bold 13px -apple-system,Segoe UI,Arial';skyX.textAlign='center';skyX.textBaseline='middle';
+  [['С',0],['В',90],['Ю',180],['З',270]].forEach(function(c){skyX.fillText(c[0],cx-(Rh+14)*Math.sin(c[1]*D2R),cy-(Rh+14)*Math.cos(c[1]*D2R));});
+  skyX.globalAlpha=.7;skyX.font='10px -apple-system,Segoe UI,Arial';skyX.fillText('зенит',cx,cy-8);
+  skyX.beginPath();skyX.strokeStyle=P.hor;skyX.lineWidth=1;skyX.moveTo(cx-5,cy);skyX.lineTo(cx+5,cy);skyX.moveTo(cx,cy-5);skyX.lineTo(cx,cy+5);skyX.stroke();
+  skyX.restore();}
+ /* выделение */
+ var hi=SKY.pick||SKY.hover;
+ if(hi){skyX.save();skyX.strokeStyle=P.ecl;skyX.lineWidth=1.6;skyX.globalAlpha=.95;
+  skyX.beginPath();skyX.arc(hi.x,hi.y,hi.r+6,0,6.2832);skyX.stroke();
+  skyX.setLineDash([3,4]);skyX.globalAlpha=.5;skyX.beginPath();skyX.arc(hi.x,hi.y,hi.r+13,0,6.2832);skyX.stroke();skyX.restore();}
+ /* счётчик */
+ var vis=drawn.filter(function(d){return d.type==='star';}).length;
+ $('skyCount').textContent=vis+' звёзд';
+ $('skyLst').textContent=lst.toFixed(1)+'°';
+ var dd=jdToDate(j),hh=Math.floor(dd.h),mm=Math.floor((dd.h-hh)*60);
+ $('skyMoment').textContent=String(dd.d).padStart(2,'0')+'.'+String(dd.m).padStart(2,'0')+'.'+dd.y+' '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+' UT';
+ $('hudMode').textContent='проекция: '+(SKY.proj==='horizon'?'горизонт':SKY.proj==='equ'?'всё небо':'зодиак');
+ $('hudZoom').textContent='масштаб ×'+SKY.zoom.toFixed(2);
+ $('timeLbl').textContent='сдвиг '+(SKY.shift>0?'+':'')+SKY.shift+' мин';}
+function skyLoop(){twT+=.016;
+ if(SKY.playing){SKY.shift+=SKY.speed/60/60;if(SKY.shift>720)SKY.shift=-720;$('timeScrub').value=Math.round(SKY.shift);SKY.dirty=true;}
+ if(SKY.dirty||SKY.twinkle>0&&!RM||SKY.playing){drawSky();SKY.dirty=false;}
+ requestAnimationFrame(skyLoop);}
+function hit(mx,my){var best=null,bd=1e9;
+ for(var i=drawn.length-1;i>=0;i--){var d=drawn[i],dx=mx-d.x,dy=my-d.y,dd=Math.sqrt(dx*dx+dy*dy);
+  if(dd<=d.r+3&&dd<bd){bd=dd;best=d;}}
+ return best;}
+function showPick(p){SKY.pick=p;SKY.dirty=true;
+ if(!p){$('pickBox').innerHTML='<b>нажмите звезду или планету</b> — появится карточка объекта: название, созвездие, блеск, координаты, высота над горизонтом. кнопка с микрофоном прочитает её вслух.';return;}
+ var g=p.type==='star'?'✦':p.g,title=p.name;
+ var rows=p.type==='star'
+  ?'<span>созвездие <b>'+esc(p.con)+'</b></span><span>величина <b>'+p.mag.toFixed(2)+'</b></span><span>RA <b>'+p.ra.toFixed(2)+'ч</b></span><span>Dec <b>'+p.dec.toFixed(1)+'°</b></span>'
+  :'<span>знак <b>'+SIGNS[signOf(p.lon)].n+'</b></span><span>долгота <b>'+degStr(p.lon)+'</b></span><span>RA <b>'+p.ra.toFixed(2)+'ч</b></span><span>Dec <b>'+p.dec.toFixed(1)+'°</b></span>'+(p.retro?'<span><b>ретроград ℞</b></span>':'');
+ var altTxt=p.alt!=null?'<span>высота <b>'+p.alt.toFixed(1)+'°</b></span><span>азимут <b>'+p.az.toFixed(0)+'°</b></span><span>'+(p.alt>0?'<b>над горизонтом</b>':'под горизонтом')+'</span>':'';
+ $('pickBox').innerHTML='<div class="pk"><div class="pg">'+g+'</div><div class="pm"><b>'+esc(title)+'</b>'+
+  (p.type==='planet'?'<div style="color:var(--mut);font-size:.82rem">'+esc(p.f)+'</div>':'')+
+  '<div class="pr">'+rows+altTxt+'</div>'+
+  '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn cy sm" id="pkSpeak"><svg class="ic"><use href="#i-voice"/></svg> слушать</button><button class="btn ghost sm" id="pkClear">снять выбор</button></div>'+
+  '</div></div>';
+ on('pkSpeak','click',function(){speak(pickSpeech(p),{priority:'high'});});
+ on('pkClear','click',function(){showPick(null);});}
+(function skyEvents(){
+ var drag=false,lx=0,ly=0,moved=0;
+ skyC.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;skyC.classList.add('drag');skyC.setPointerCapture(e.pointerId);});
+ skyC.addEventListener('pointermove',function(e){
+  var r=skyC.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  if(drag){var dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);
+   SKY.panX+=dx;SKY.panY+=dy;lx=e.clientX;ly=e.clientY;SKY.dirty=true;return;}
+  var h=hit(mx,my);if(h!==SKY.hover){SKY.hover=h;SKY.dirty=true;skyC.style.cursor=h?'pointer':'grab';}});
+ function up(e){if(!drag)return;drag=false;skyC.classList.remove('drag');
+  if(moved<6){var r=skyC.getBoundingClientRect(),p=hit(e.clientX-r.left,e.clientY-r.top);
+   if(p){showPick(p);SFX.play(p.type==='star'?'star':'planet');speak(pickSpeech(p),{priority:'high'});}else showPick(null);}
+  saveSky();}
+ skyC.addEventListener('pointerup',up);skyC.addEventListener('pointercancel',function(){drag=false;skyC.classList.remove('drag');});
+ skyC.addEventListener('pointerleave',function(){if(SKY.hover){SKY.hover=null;SKY.dirty=true;}});
+ skyC.addEventListener('wheel',function(e){e.preventDefault();
+  SKY.zoom=clamp(SKY.zoom*(e.deltaY<0?1.12:.89),.6,4);$('zoom').value=SKY.zoom;$('zoomVal').textContent=SKY.zoom.toFixed(2);SKY.dirty=true;saveSky();},{passive:false});
+})();
+
+/* ================= натал-рендер ================= */
+function card(l,v,t,c,g){return '<button class="ncard" style="--nc:'+c+'"'+(g!=null?' data-goto="'+g+'"':'')+'><span class="nl">'+esc(l)+'</span><span class="nv">'+esc(v)+'</span><span class="nt">'+esc(t)+'</span></button>';}
+function renderCards(){var h='',sun=R.bs[0],moon=R.bs[1];
+ h+=card('солнце',degStr(sun.lon),'воля и ядро',sun.c,sun.sign);
+ h+=card('луна',degStr(moon.lon),'чувства и быт',moon.c,moon.sign);
+ h+=card('асцендент',R.asc!=null?degStr(R.asc):'—',R.asc!=null?'маска и старт':'время неизвестно','#f5c451',R.asc!=null?signOf(R.asc):null);
+ h+=card('управитель карты',R.asc!=null?SIGNS[signOf(R.asc)].ru:'—','хозяин асцендента','#b18cff');
+ h+=card('фаза луны',R.phase,Math.round(R.illum*100)+'% освещено','#35e0f0');
+ var dom=Object.keys(R.elc).sort(function(a,b){return R.elc[b]-R.elc[a];})[0];
+ h+=card('баланс стихий',dom,'огонь '+R.elc['огонь']+' · земля '+R.elc['земля']+' · воздух '+R.elc['воздух']+' · вода '+R.elc['вода'],ELC[dom]);
+ $('cards').innerHTML=h;
+ Array.prototype.forEach.call($('cards').querySelectorAll('[data-goto]'),function(b){b.addEventListener('click',function(){gotoSign(+b.dataset.goto);});});}
+function wpt(l,r,asc){var a=Math.PI-(l-asc)*D2R;return [220+r*Math.cos(a),220-r*Math.sin(a)];}
+function renderWheel(){var asc=R.asc!=null?R.asc:0,s='',i;
+ for(i=0;i<12;i++){var p1=wpt(30*i,200,asc),p2=wpt(30*i+30,200,asc),p3=wpt(30*i+30,168,asc),p4=wpt(30*i,168,asc);
+  s+='<path d="M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A200 200 0 0 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+' L'+p3[0].toFixed(1)+' '+p3[1].toFixed(1)+' A168 168 0 0 0 '+p4[0].toFixed(1)+' '+p4[1].toFixed(1)+' Z" fill="'+ELC[SIGNS[i].el]+'" fill-opacity=".08" stroke="var(--line)"/>';
+  var gm=wpt(30*i+15,184,asc);s+='<text x="'+gm[0].toFixed(1)+'" y="'+gm[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="15" fill="'+ELC[SIGNS[i].el]+'">'+SIGNS[i].g+'</text>';}
+ if(R.asc!=null)for(i=0;i<12;i++){var hl=st.houses==='whole'?30*(signOf(asc)+i):asc+30*i,h1=wpt(hl,168,asc),h2=wpt(hl,92,asc);
+  s+='<line x1="'+h1[0].toFixed(1)+'" y1="'+h1[1].toFixed(1)+'" x2="'+h2[0].toFixed(1)+'" y2="'+h2[1].toFixed(1)+'" stroke="var(--line)" stroke-width="'+(i===0?2:1)+'" stroke-dasharray="'+(i===0?'none':'3 4')+'"/>';
+  var hm=wpt(hl+15,104,asc);s+='<text x="'+hm[0].toFixed(1)+'" y="'+hm[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="9" fill="var(--mut)">'+(i+1)+'</text>';}
+ s+='<circle cx="220" cy="220" r="92" fill="none" stroke="var(--line)"/>';
+ var placed=[];R.bs.slice().sort(function(a,b){return a.lon-b.lon;}).forEach(function(b){
+  var tries=[138,116,158,96],r=138;
+  for(var t=0;t<tries.length;t++){r=tries[t];var ok=placed.every(function(p){var d=Math.abs(p.lon-b.lon);d=Math.min(d,360-d);return d>7||Math.abs(p.r-r)>14;});if(ok)break;}
+  placed.push({lon:b.lon,r:r});var p=wpt(b.lon,r,asc);
+  s+='<g class="pl" data-p="'+b.k+'" tabindex="0" role="button" aria-label="'+b.n+'"><text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" fill="'+b.c+'">'+b.g+(b.retro?'<tspan font-size="9" fill="#ff3d8a">℞</tspan>':'')+'</text></g>';});
+ R.asp.slice(0,24).forEach(function(a){var p1=wpt(a.a.lon,90,asc),p2=wpt(a.b.lon,90,asc);
+  s+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="'+a.asp.c+'" stroke-width="1" opacity=".55"/>';});
+ if(R.asc!=null){var pa=wpt(asc,206,asc);s+='<text x="'+pa[0].toFixed(1)+'" y="'+pa[1].toFixed(1)+'" text-anchor="middle" font-size="10" fill="#f5c451">Asc</text>';}
+ $('wheel').innerHTML=s;
+ $('chartLegend').innerHTML=ASP.map(function(a){return '<div class="lg"><i style="background:'+a.c+'"></i>'+a.s+' '+a.n+' '+a.a+'°</div>';}).join('')+
+  '<p class="hint">нажмите планету на колесе — услышите её положение. дома: '+(st.houses==='whole'?'целознаковые':'равнодомные')+'. ℞ — ретроград.</p>';
+ Array.prototype.forEach.call($('wheel').querySelectorAll('.pl'),function(gEl){
+  function act(){var b=R.bs.filter(function(x){return x.k===gEl.dataset.p;})[0];if(b){speak(bodySpeech(b),{priority:'high'});SFX.play('planet');}}
+  gEl.addEventListener('click',act);gEl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});});}
+function renderPos(){var h='<tr><th>тело</th><th>положение</th><th>β</th><th>скорость</th><th>дом</th></tr>';
+ R.bs.forEach(function(b){h+='<tr><td><b>'+b.g+' '+b.n+'</b>'+(b.retro?' <span class="r">℞</span>':'')+'</td><td>'+degStr(b.lon)+'</td><td>'+b.lat.toFixed(2)+'°</td><td>'+b.sp.toFixed(3)+'°/д</td><td>'+(b.house||'—')+'</td></tr>';});
+ if(R.asc!=null)h+='<tr><td><b>Asc</b></td><td>'+degStr(R.asc)+'</td><td>—</td><td>—</td><td>1</td></tr><tr><td><b>MC</b></td><td>'+degStr(R.mc)+'</td><td>—</td><td>—</td><td>10</td></tr>';
+ $('posTbl').innerHTML=h;}
+function renderSteps(){$('stepsBox').hidden=!st.showSteps;if(!st.showSteps)return;var L=[];
+ L.push('<div><span class="k">время:</span> '+st.birth+' '+st.time+' UTC'+(st.offset>=0?'+':'')+st.offset+' → JD <b>'+R.j.toFixed(5)+'</b></div>');
+ L.push('<div><span class="k">T:</span> (JD − 2451545)/36525 = <b>'+R.T.toFixed(6)+'</b></div>');
+ if(st.detail==='full'){
+  L.push('<div><span class="k">GMST:</span> '+gmst(R.j).toFixed(3)+'°'+(R.lst!=null?' · LST = GMST + '+SKY.lon+'° = <b>'+R.lst.toFixed(3)+'°</b>':'')+'</div>');
+  if(R.asc!=null)L.push('<div><span class="k">Asc:</span> atan2(cos LST, −(sin LST·cos ε + tan φ·sin ε)) = <span class="v">'+degStr(R.asc)+'</span> · MC = <span class="v">'+degStr(R.mc)+'</span></div>');
+  var b=EL.mars,M=n360((b[3]+b[9]*R.T)-(b[4]+b[10]*R.T));
+  L.push('<div><span class="k">пример (марс):</span> M = L − ϖ = '+M.toFixed(3)+'° · e = '+(b[1]+b[7]*R.T).toFixed(6)+' · Кеплер решается Ньютоном</div>');
+  L.push('<div><span class="k">луна:</span> '+LT.length+' членов долготы + '+BT.length+' широты · аргументы D, M, M′, F</div>');
+  L.push('<div><span class="k">прецессия:</span> +1.396971°·T = +'+(PREC*R.T).toFixed(4)+'°</div>');
+  L.push('<div><span class="k">фаза:</span> элонгация ☽−☉ = '+R.elong.toFixed(2)+'° · (1−cos)/2 = <span class="v">'+Math.round(R.illum*100)+'%</span> → '+R.phase+'</div>');
+ }else L.push('<div><span class="k">итог:</span> солнце '+degStr(R.bs[0].lon)+' · луна '+degStr(R.bs[1].lon)+(R.asc!=null?' · Asc '+degStr(R.asc):'')+'</div>');
+ $('steps').innerHTML=L.join('');}
+function renderInterp(){var h='<div class="tblWrap"><table class="tbl"><tr><th>тело</th><th>в знаке</th><th>традиция читает</th></tr>';
+ R.bs.forEach(function(b){var s=SIGNS[b.sign];h+='<tr><td><b>'+b.g+' '+b.n+'</b>'+(b.retro?' ℞':'')+'</td><td>'+s.g+' '+s.n+(b.house?' · дом '+b.house:'')+'</td><td>'+b.f+' через стиль '+s.st+'.</td></tr>';});
+ h+='</table></div><p class="hint">культурная традиция символов, а не диагноз и не прогноз. проверяйте себя наблюдением — работает эффект барнума.</p>';
+ $('interp').innerHTML=h;}
+function renderAsp(){var h='<tr><th>тело A</th><th>аспект</th><th>тело B</th><th>орбис</th><th>традиция</th></tr>';
+ if(!R.asp.length)h+='<tr><td colspan="5">в заданном орбисе аспектов нет</td></tr>';
+ R.asp.forEach(function(a){h+='<tr><td><b>'+a.a.g+' '+a.a.n+'</b></td><td style="color:'+a.asp.c+'">'+a.asp.s+' '+a.asp.n+'</td><td><b>'+a.b.g+' '+a.b.n+'</b></td><td>'+a.orb.toFixed(2)+'°</td><td>'+a.asp.m+'</td></tr>';});
+ $('aspTbl').innerHTML=h;
+ $('housesBox').hidden=R.asc==null;
+ if(R.asc!=null){var hh='<tr><th>дом</th><th>куспид</th><th>сфера</th><th>тела</th></tr>';
+  for(var i=0;i<12;i++){var cusp=st.houses==='whole'?30*(signOf(R.asc)+i):n360(R.asc+30*i);
+   var inH=R.bs.filter(function(b){return b.house===i+1;}).map(function(b){return b.g;}).join(' ')||'—';
+   hh+='<tr><td><b>'+(i+1)+'</b></td><td>'+degStr(cusp)+'</td><td>'+HOUSES[i]+'</td><td>'+inH+'</td></tr>';}
+  $('houseTbl').innerHTML=hh;}
+ $('starsBox').hidden=!st.showStars;
+ if(st.showStars){var sh='<tr><th>звезда</th><th>созвездие</th><th>долгота на дату</th><th>блеск</th></tr>';
+  R.stars.filter(function(s){return s.mag<2.2;}).forEach(function(s){sh+='<tr><td><b>'+s.n+'</b></td><td>'+s.con+'</td><td>'+degStr(s.lon)+'</td><td>'+s.mag.toFixed(2)+'</td></tr>';});
+  $('starTbl').innerHTML=sh;
+  var box=$('starsBox'),old=box.querySelector('.chipRow');if(old)old.remove();
+  if(R.conj.length){var d=document.createElement('div');d.className='chipRow';
+   d.innerHTML=R.conj.map(function(c){return '<span><b>'+esc(c.star)+'</b> ☌ '+esc(c.body)+' ('+c.orb.toFixed(1)+'°)</span>';}).join('');
+   box.insertBefore(d,box.querySelector('.hint'));}}}
+function renderTrans(){var h='<tr><th>транзит</th><th>аспект</th><th>натал</th><th>орбис</th></tr>';
+ if(!R.trans.length)h+='<tr><td colspan="4">в заданном орбисе транзитов нет</td></tr>';
+ R.trans.forEach(function(t){h+='<tr><td><b>'+t.t.g+' '+t.t.n+'</b>'+(t.t.retro?' ℞':'')+'</td><td style="color:'+t.asp.c+'">'+t.asp.s+' '+t.asp.n+'</td><td><b>'+t.nb.g+' '+t.nb.n+'</b></td><td>'+t.orb.toFixed(2)+'°</td></tr>';});
+ $('transTbl').innerHTML=h;
+ $('transNote').textContent='небо на '+R.now.toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'. движения реальны; «связь с событиями» — постулат традиции.';}
+function renderNotes(){var h='';
+ if(st.timeUnknown)h+='<div class="warnBox">время неизвестно: асцендент, MC и дома не считаются. луна за сутки проходит ≈ 13° — её знак и аспекты могут отличаться.</div>';
+ h+='<div class="ok" style="margin-top:8px">положения приближённые: планеты ≈ 0.1–0.5°, луна ≈ 0.01–0.05°, звёзды ≈ 0.1°. это символическая рамка, а не эфемерида и не прогноз.</div>';
+ $('noteBox').innerHTML=h;}
+function render(){R=compute();
+ if(!R){$('cards').innerHTML='<div class="ok">введите корректную дату рождения.</div>';['wheel','posTbl','steps','interp','aspTbl','transTbl'].forEach(function(id){$(id).innerHTML='';});return;}
+ renderCards();renderWheel();renderPos();renderSteps();renderInterp();renderAsp();renderTrans();renderNotes();SKY.dirty=true;}
+function gotoSign(i){setFilter('all');var el=document.querySelector('.numCard[data-n="'+i+'"]');
+ if(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');}
+ speak('Знак '+SIGNS[i].n+'. Стихия '+SIGNS[i].el+', качество '+SIGNS[i].mo+', управитель '+SIGNS[i].ru+'. Стиль '+SIGNS[i].st+'.',{priority:'high'});SFX.play('soft');}
+
+/* ================= справочник / таблицы ================= */
+var curFilter='all';
+function setFilter(f){curFilter=f;renderFilters();renderRef();}
+function renderFilters(){$('refFilter').innerHTML=[['all','всё'],['planets','планеты'],['огонь','огонь'],['земля','земля'],['воздух','воздух'],['вода','вода'],['cons','созвездия']].map(function(f){
+ return '<button class="fchip'+(curFilter===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('');
+ Array.prototype.forEach.call($('refFilter').children,function(b){b.addEventListener('click',function(){setFilter(b.dataset.f);SFX.play('tick');});});}
+function renderRef(){var h='';
+ if(curFilter==='all'||curFilter==='planets')PL.forEach(function(p,i){
+  h+='<article class="card numCard reveal" style="--nc:'+p.c+'"><div class="nh"><div class="nn">'+p.g+'</div><div style="flex:1"><h3>'+p.n+'</h3><div class="kw">функция в традиции</div></div><button class="miniSnd" data-rp="'+i+'" aria-label="слушать '+p.n+'"><svg class="ic"><use href="#i-voice"/></svg></button></div><p>'+p.f+'.</p><div class="q">в знаке функция окрашивается его стилем; в доме — проявляется в его сфере; аспекты связывают её с другими функциями.</div></article>';});
+ SIGNS.forEach(function(s,i){if(['огонь','земля','воздух','вода'].indexOf(curFilter)>=0&&s.el!==curFilter)return;
+  if(curFilter==='cons')return;
+  h+='<article class="card numCard reveal" data-n="'+i+'" style="--nc:'+ELC[s.el]+'"><div class="nh"><div class="nn">'+s.g+'</div><div style="flex:1"><h3>'+s.n+'</h3><div class="kw">'+s.el+' · '+s.mo+' · '+s.ru+'</div></div><button class="miniSnd" data-rs="'+i+'" aria-label="слушать '+s.n+'"><svg class="ic"><use href="#i-voice"/></svg></button></div><p>стиль '+s.st+'.</p><div class="q">вопрос к себе: где во мне живёт этот стиль — и где он мешает?</div></article>';});
+ if(curFilter==='all'||curFilter==='cons')Object.keys(CONS).sort().forEach(function(cn){
+  var ids=CONS[cn],bright=ids.map(function(i){return STARS[i];}).sort(function(a,b){return a[4]-b[4];})[0];
+  h+='<article class="card numCard reveal" style="--nc:#6ea8ff"><div class="nh"><div class="nn">✦</div><div style="flex:1"><h3>'+cn+'</h3><div class="kw">'+ids.length+' звёзд в каталоге · ярчайшая: '+bright[1]+'</div></div><button class="miniSnd" data-rc="'+esc(cn)+'" aria-label="слушать '+esc(cn)+'"><svg class="ic"><use href="#i-voice"/></svg></button></div><p>созвездие каталога: линии соединяют реальные звёзды по их координатам J2000.</p><div class="q">ярчайшая звезда '+bright[1]+', видимая величина '+bright[4].toFixed(2)+'.</div></article>';});
+ $('refGrid').innerHTML=h;
+ Array.prototype.forEach.call($('refGrid').querySelectorAll('[data-rp]'),function(b){b.addEventListener('click',function(){var p=PL[+b.dataset.rp];speak(p.n+': '+p.f+'.',{priority:'high'});SFX.play('soft');});});
+ Array.prototype.forEach.call($('refGrid').querySelectorAll('[data-rs]'),function(b){b.addEventListener('click',function(){var s=SIGNS[+b.dataset.rs];speak('Знак '+s.n+'. Стихия '+s.el+', качество '+s.mo+', управитель '+s.ru+'. Стиль '+s.st+'.',{priority:'high'});SFX.play('soft');});});
+ Array.prototype.forEach.call($('refGrid').querySelectorAll('[data-rc]'),function(b){b.addEventListener('click',function(){var cn=b.dataset.rc,ids=CONS[cn],br=ids.map(function(i){return STARS[i];}).sort(function(x,y){return x[4]-y[4];})[0];
+  speak('Созвездие '+cn+'. В каталоге '+ids.length+' звёзд. Ярчайшая '+br[1]+', видимая величина '+br[4].toFixed(2)+'.',{priority:'high'});SFX.play('soft');});});
+ observeReveals();}
+function renderTables(){
+ var h='<tr><th>планета</th><th>a</th><th>e</th><th>I°</th><th>L°</th><th>ϖ°</th><th>Ω°</th></tr>';
+ Object.keys(EL).forEach(function(k){var b=EL[k],p=PL.filter(function(x){return x.k===k;})[0];
+  h+='<tr><td><b>'+(p?p.g+' '+p.n:'⊕ земля')+'</b></td><td>'+b[0]+'</td><td>'+b[1]+'</td><td>'+b[2]+'</td><td>'+b[3]+'</td><td>'+b[4]+'</td><td>'+b[5]+'</td></tr>';});
+ $('elTbl').innerHTML=h;
+ $('aspRules').innerHTML=ASP.map(function(a){return '<span><b>'+a.s+' '+a.n+'</b> '+a.a+'° · орбис '+(a.a===60?'⅔':'1')+'×настройки</span>';}).join('');
+ var sh='<tr><th>знак</th><th>стихия</th><th>качество</th><th>управитель</th><th>стиль</th></tr>';
+ SIGNS.forEach(function(s){sh+='<tr><td><b>'+s.g+' '+s.n+'</b></td><td>'+s.el+'</td><td>'+s.mo+'</td><td>'+s.ru+'</td><td>'+s.st+'</td></tr>';});
+ $('signTbl').innerHTML=sh;}
+
+/* ================= история / отчёт ================= */
+function loadHist(){var h=store.get(K.hist,[]);return Array.isArray(h)?h:[];}
+function saveHist(h){store.set(K.hist,h.slice(0,20));}
+function addHist(){if(!R){toast('нечего сохранять','warn');return;}var h=loadHist();
+ h.unshift({ts:Date.now(),birth:st.birth,time:st.time,offset:st.offset,lat:SKY.lat,lon:SKY.lon,tu:st.timeUnknown,
+  sun:degStr(R.bs[0].lon),moon:degStr(R.bs[1].lon),asc:R.asc!=null?degStr(R.asc):'—'});
+ saveHist(h);renderHist();SFX.play('bell');toast('сохранено в историю','ok');speak('Карта сохранена. Солнце '+SIGNS[R.bs[0].sign].n+'.',{priority:'high'});}
+function renderHist(){var h=loadHist();
+ if(!h.length){$('histList').innerHTML='<div class="empty">пока пусто — нажмите «в историю» в панели натала</div>';return;}
+ $('histList').innerHTML=h.map(function(x,i){var d=new Date(x.ts).toLocaleString('ru-RU',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  return '<div class="hitem"><div class="hi"><div class="hd">'+esc(d)+'</div><div class="hn">'+esc(x.birth)+' '+esc(x.time||'')+' · <span class="hv">'+esc(x.sun)+'</span></div><div class="hd">луна '+esc(x.moon)+' · Asc '+esc(x.asc)+'</div></div><button class="btn ghost sm" data-load="'+i+'">восстановить</button><button class="btn dg sm" data-del="'+i+'">удалить</button></div>';}).join('');
+ Array.prototype.forEach.call($('histList').querySelectorAll('[data-load]'),function(b){b.addEventListener('click',function(){
+  var x=loadHist()[+b.dataset.load];if(!x)return;
+  st.birth=x.birth;st.time=x.time||'12:00';st.offset=x.offset!=null?x.offset:3;st.timeUnknown=!!x.tu;
+  SKY.lat=x.lat!=null?x.lat:51.66;SKY.lon=x.lon!=null?x.lon:39.2;SKY.city='вручную';
+  sanitize();saveState();saveSky();syncInputs();syncSkyInputs();render();SFX.play('soft');toast('восстановлено','ok');});});
+ Array.prototype.forEach.call($('histList').querySelectorAll('[data-del]'),function(b){b.addEventListener('click',function(){
+  var hh=loadHist();hh.splice(+b.dataset.del,1);saveHist(hh);renderHist();SFX.play('tick');toast('удалено');});});}
+function buildReport(){if(!R)return '';var L=[];
+ L.push('АНТИ-ИИ АСТРОЛОГИЯ — натальная карта и звёздное небо');
+ L.push('дата: '+st.birth+' · время: '+st.time+' UTC'+(st.offset>=0?'+':'')+st.offset+' · место: '+SKY.lat+'°, '+SKY.lon+'°');
+ L.push('JD '+R.j.toFixed(5)+' · T '+R.T.toFixed(6));L.push('');
+ R.bs.forEach(function(b){L.push(b.n+': '+degStr(b.lon)+' · β '+b.lat.toFixed(2)+'° · '+b.sp.toFixed(3)+'°/д'+(b.retro?' ℞':'')+(b.house?' · дом '+b.house:''));});
+ if(R.asc!=null){L.push('асцендент: '+degStr(R.asc));L.push('MC: '+degStr(R.mc));}
+ L.push('луна: '+R.phase+' · '+Math.round(R.illum*100)+'% · элонгация '+R.elong.toFixed(2)+'°');L.push('');
+ L.push('аспекты:');R.asp.forEach(function(a){L.push('  '+a.a.n+' '+a.asp.n+' '+a.b.n+' (орбис '+a.orb.toFixed(2)+'°)');});
+ if(st.showStars&&R.conj.length){L.push('звёзды:');R.conj.forEach(function(c){L.push('  '+c.star+' ☌ '+c.body+' ('+c.orb.toFixed(1)+'°)');});}
+ L.push('');L.push('каталог: '+STARS.length+' звёзд, '+LINES.length+' линий созвездий, '+Object.keys(CONS).length+' созвездий.');
+ L.push('астрология — не наука и не прогноз. положения приближённые.');
+ return L.join('\n');}
+
+/* ================= reveal / nav ================= */
+var io=null;
+function observeReveals(){if(RM||!('IntersectionObserver' in window)){Array.prototype.forEach.call(document.querySelectorAll('.reveal'),function(e){e.classList.add('in');});return;}
+ if(!io)io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.08});
+ Array.prototype.forEach.call(document.querySelectorAll('.reveal:not(.in)'),function(e){io.observe(e);});}
+function navSpy(){var links=$('nlinks').querySelectorAll('a'),best=null,bd=1e9;
+ Array.prototype.forEach.call(links,function(a){var t=document.querySelector(a.getAttribute('href'));if(!t)return;
+  var r=t.getBoundingClientRect(),d=Math.abs(r.top-90);if(r.top<innerHeight*.6&&d<bd){bd=d;best=a;}});
+ Array.prototype.forEach.call(links,function(a){a.classList.toggle('on',a===best);});}
+
+/* ================= favicon / png / манифест ================= */
+var Fav={data:null,mUrl:null};
+function assetHint(n){$('assetMsg').textContent=n?'favicon.ico недоступен напрямую (file://). выберите файл логотипа вручную — после этого заработают png, манифест и вшивка иконки.':'логотип загружен: png, манифест и портативная копия с вшитой иконкой готовы.';}
+function needFav(){toast('сначала выберите файл логотипа (favicon.ico)','warn');assetHint(true);try{$('assetFile').focus();}catch(e){}}
+function setFav(u){Fav.data=u;if($('logoW').classList.contains('noimg')){$('logoImg').src=u;$('logoW').classList.remove('noimg');}assetHint(false);buildManifest();}
+function drawFav(size,cb){if(!Fav.data){needFav();return;}var im=new Image();
+ im.onload=function(){var c=document.createElement('canvas');c.width=c.height=size;var x=c.getContext('2d');
+  x.fillStyle='#05070f';x.fillRect(0,0,size,size);var pad=Math.round(size*.08),s=size-2*pad;
+  x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high';}catch(e){}x.drawImage(im,pad,pad,s,s);
+  try{cb(c.toDataURL('image/png'));}catch(e){toast('браузер заблокировал canvas — выберите favicon вручную','bad');assetHint(true);}};
+ im.onerror=function(){needFav();};im.src=Fav.data;}
+function drawOg(cb){if(!Fav.data){needFav();return;}var im=new Image();
+ im.onload=function(){var c=document.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,'#0b1430');g.addColorStop(1,'#05070f');x.fillStyle=g;x.fillRect(0,0,1200,630);
+  for(var i=0;i<220;i++){var sx=Math.random()*1200,sy=Math.random()*630,r=Math.random()*1.6+.3;
+   x.fillStyle='rgba(255,255,255,'+(.15+Math.random()*.6)+')';x.beginPath();x.arc(sx,sy,r,0,6.2832);x.fill();}
+  x.strokeStyle='rgba(245,196,81,.5)';x.lineWidth=1.4;x.setLineDash([7,5]);x.beginPath();x.ellipse(600,330,520,150,-.18,0,6.2832);x.stroke();x.setLineDash([]);
+  x.fillStyle='rgba(177,140,255,.16)';x.beginPath();x.arc(200,315,170,0,6.2832);x.fill();x.drawImage(im,80,195,240,240);
+  x.fillStyle='#eef2ff';x.font='900 70px -apple-system,Segoe UI,Roboto,Arial';x.fillText('анти-ии астрология',370,262);
+  x.fillStyle='#94a3cf';x.font='400 34px -apple-system,Segoe UI,Roboto,Arial';x.fillText('звёздная карта неба и натальная карта',370,318);
+  x.fillStyle='#f5c451';x.font='700 29px -apple-system,Segoe UI,Roboto,Arial';x.fillText('128 звёзд · планеты · горизонт · офлайн',370,382);
+  x.fillStyle='#94a3cf';x.font='400 25px -apple-system,Segoe UI,Roboto,Arial';x.fillText('ancf-hue.github.io/anti-ai-astrology',370,556);
+  try{cb(c.toDataURL('image/png'));}catch(e){toast('браузер заблокировал canvas','bad');assetHint(true);}};
+ im.onerror=function(){needFav();};im.src=Fav.data;}
+function buildManifest(){if(!Fav.data)return;
+ drawFav(192,function(a){drawFav(512,function(b){
+  var m={name:'анти-ии астрология',short_name:'астрология',description:'звёздная карта неба и натальная карта. бесплатно, офлайн, без нейросетей.',lang:'ru',start_url:'.',scope:'.',display:'standalone',background_color:'#05070f',theme_color:'#05070f',
+   icons:[{src:a,sizes:'192x192',type:'image/png',purpose:'any'},{src:b,sizes:'512x512',type:'image/png',purpose:'any'}]};
+  try{if(Fav.mUrl)URL.revokeObjectURL(Fav.mUrl);Fav.mUrl=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));$('manifestLink').href=Fav.mUrl;}catch(e){}});});
+ drawFav(180,function(u){try{$('appleIcon').href=u;}catch(e){}});}
+function loadFav(){var ok=false;
+ try{if(window.fetch){ok=true;fetch('favicon.ico').then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){var f=new FileReader();f.onload=function(){setFav(f.result);};f.onerror=fallbackImg;f.readAsDataURL(b);}).catch(fallbackImg);}}catch(e){ok=false;}
+ if(!ok)fallbackImg();}
+function fallbackImg(){var im=new Image();
+ im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');x.drawImage(im,0,0,64,64);setFav(c.toDataURL('image/png'));}catch(e){assetHint(true);}};
+ im.onerror=function(){assetHint(true);};im.src='favicon.ico';}
+$('logoImg').addEventListener('error',function(){$('logoW').classList.add('noimg');});
+if($('logoImg').complete&&$('logoImg').naturalWidth===0)$('logoW').classList.add('noimg');
+
+/* ================= синхронизация UI ================= */
+function fillSelects(){
+ var o='';for(var i=-12;i<=14;i++)o+='<option value="'+i+'">UTC'+(i>=0?'+':'')+i+'</option>';$('offset').innerHTML=o;
+ $('city').innerHTML=CITIES.map(function(c){return '<option value="'+c[0]+'">'+c[0]+'</option>';}).join('')+'<option value="вручную">вручную</option>';}
+function syncInputs(){$('birth').value=st.birth;$('btime').value=st.time;$('offset').value=String(st.offset);
+ $('houses').value=st.houses;$('orb').value=String(st.orb);$('detail').value=st.detail;
+ $('timeUnknown').checked=st.timeUnknown;$('showSteps').checked=st.showSteps;$('showStars').checked=st.showStars;
+ ['btime','offset','houses'].forEach(function(id){$(id).disabled=st.timeUnknown;});}
+function syncSkyInputs(){
+ $('proj').value=SKY.proj;$('city').value=SKY.city;$('lat').value=SKY.lat;$('lon').value=SKY.lon;
+ $('magLim').value=SKY.mag;$('magVal').textContent=SKY.mag.toFixed(1);
+ $('starSize').value=SKY.size;$('sizeVal').textContent=SKY.size.toFixed(1);
+ $('glow').value=SKY.glow;$('glowVal').textContent=SKY.glow.toFixed(2);
+ $('labels').value=SKY.labels;$('labVal').textContent=['нет','яркие','средние','все'][SKY.labels];
+ $('twinkle').value=SKY.twinkle;$('twVal').textContent=SKY.twinkle.toFixed(2);
+ $('zoom').value=SKY.zoom;$('zoomVal').textContent=SKY.zoom.toFixed(2);
+ $('pal').value=SKY.pal;$('speed').value=SKY.speed;$('spdVal').textContent=SKY.speed+'×';
+ $('timeScrub').value=Math.round(SKY.shift);
+ $('lCon').checked=SKY.con;$('lConName').checked=SKY.conName;$('lEcl').checked=SKY.ecl;$('lPlanets').checked=SKY.planets;
+ $('lGrid').checked=SKY.grid;$('lMW').checked=SKY.mw;$('lHorizon').checked=SKY.horizon;
+ $('ambience').checked=SKY.ambience;$('ambVol').value=SKY.ambVol;$('ambVal').textContent=SKY.ambVol.toFixed(2);
+ $('icoPlay').hidden=SKY.playing;$('icoPause').hidden=!SKY.playing;$('playBtn').setAttribute('aria-pressed',String(SKY.playing));
+ SKY.dirty=true;}
+
+/* ================= обработчики ================= */
+fillSelects();
+on('birth','input',function(){st.birth=this.value;saveState();render();scheduleAuto();});
+on('btime','input',function(){st.time=this.value;saveState();render();scheduleAuto();});
+on('offset','change',function(){st.offset=+this.value;saveState();render();scheduleAuto();});
+on('houses','change',function(){st.houses=this.value;saveState();render();});
+on('orb','change',function(){st.orb=+this.value;saveState();render();});
+on('detail','change',function(){st.detail=this.value;saveState();render();});
+on('timeUnknown','change',function(){st.timeUnknown=this.checked;saveState();syncInputs();render();scheduleAuto();});
+on('showSteps','change',function(){st.showSteps=this.checked;saveState();render();});
+on('showStars','change',function(){st.showStars=this.checked;saveState();render();});
+on('readAll','click',function(){speak(summarySpeech(),{priority:'high'});SFX.play('soft');});
+on('heroListen','click',function(){speak(skySpeech(),{priority:'high'});SFX.play('soft');});
+on('readWheel','click',function(){speak(posSpeech(),{priority:'high'});SFX.play('soft');});
+on('readPos','click',function(){speak(posSpeech(),{priority:'high'});SFX.play('soft');});
+on('readSteps','click',function(){speak(stepsSpeech(),{priority:'high'});SFX.play('soft');});
+on('readInterp','click',function(){speak(interpSpeech(),{priority:'high'});SFX.play('soft');});
+on('readAsp','click',function(){speak(aspSpeech(),{priority:'high'});SFX.play('soft');});
+on('readNStars','click',function(){speak(nstarsSpeech(),{priority:'high'});SFX.play('soft');});
+on('readTransits','click',function(){speak(transSpeech(),{priority:'high'});SFX.play('soft');});
+on('readRef','click',function(){speak(refSpeech(),{priority:'high'});SFX.play('soft');});
+on('readFormulas','click',function(){speak(formulasSpeech(),{priority:'high'});SFX.play('soft');});
+on('readHonesty','click',function(){speak(honestySpeech(),{priority:'high'});SFX.play('soft');});
+on('readSky','click',function(){speak(skySpeech(),{priority:'high'});SFX.play('soft');});
+on('skySpeak','click',function(){speak(skySpeech(),{priority:'high'});SFX.play('soft');});
+on('saveBtn','click',addHist);
+on('randBtn','click',function(){var y=1950+Math.floor(Math.random()*55),m=1+Math.floor(Math.random()*12),d=1+Math.floor(Math.random()*28);
+ st.birth=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+ st.time=String(Math.floor(Math.random()*24)).padStart(2,'0')+':'+String(Math.floor(Math.random()*60)).padStart(2,'0');
+ st.timeUnknown=false;saveState();syncInputs();render();SFX.play('tick');toast('пример карты');});
+on('resetBtn','click',function(){st=Object.assign({},DEF);saveState();syncInputs();render();SFX.play('soft');toast('сброшено');});
+on('copyBtn','click',function(){copyText(buildReport(),this);});
+on('txtBtn','click',function(){download('astrology-chart.txt',new Blob([buildReport()],{type:'text/plain;charset=utf-8'}));toast('файл сохранён','ok');});
+on('histJson','click',function(){download('astrology-history.json',new Blob([JSON.stringify(loadHist(),null,2)],{type:'application/json'}));toast('json сохранён','ok');});
+on('histTxt','click',function(){var t=loadHist().map(function(x){return new Date(x.ts).toLocaleString('ru-RU')+' | '+x.birth+' '+x.time+' | солнце '+x.sun+' | луна '+x.moon+' | Asc '+x.asc;}).join('\n');
+ download('astrology-history.txt',new Blob([t],{type:'text/plain;charset=utf-8'}));toast('txt сохранён','ok');});
+on('histClear','click',async function(){if(await ask('Очистить историю?','Все сохранённые карты будут удалены безвозвратно.')){store.del(K.hist);renderHist();toast('история очищена','ok');}});
+on('copyPhone','click',function(){copyText($('phone').textContent,this);});
+on('phone','click',function(){copyText($('phone').textContent);});
+/* пульт неба */
+on('proj','change',function(){SKY.proj=this.value;SKY.panX=0;SKY.panY=0;saveSky();SKY.dirty=true;SFX.play('tick');});
+on('city','change',function(){var v=this.value,c=CITIES.filter(function(x){return x[0]===v;})[0];
+ SKY.city=v;if(c){SKY.lat=c[1];SKY.lon=c[2];st.offset=c[3];saveState();}
+ saveSky();syncSkyInputs();render();SFX.play('tick');});
+on('lat','input',function(){SKY.lat=clamp(+this.value||0,-89,89);SKY.city='вручную';$('city').value='вручную';saveSky();render();SKY.dirty=true;});
+on('lon','input',function(){SKY.lon=clamp(+this.value||0,-180,180);SKY.city='вручную';$('city').value='вручную';saveSky();render();SKY.dirty=true;});
+on('magLim','input',function(){SKY.mag=+this.value;$('magVal').textContent=SKY.mag.toFixed(1);saveSky();SKY.dirty=true;});
+on('starSize','input',function(){SKY.size=+this.value;$('sizeVal').textContent=SKY.size.toFixed(1);saveSky();SKY.dirty=true;});
+on('glow','input',function(){SKY.glow=+this.value;$('glowVal').textContent=SKY.glow.toFixed(2);saveSky();SKY.dirty=true;});
+on('labels','input',function(){SKY.labels=+this.value;$('labVal').textContent=['нет','яркие','средние','все'][SKY.labels];saveSky();SKY.dirty=true;});
+on('twinkle','input',function(){SKY.twinkle=+this.value;$('twVal').textContent=SKY.twinkle.toFixed(2);saveSky();SKY.dirty=true;});
+on('zoom','input',function(){SKY.zoom=+this.value;$('zoomVal').textContent=SKY.zoom.toFixed(2);saveSky();SKY.dirty=true;});
+on('pal','change',function(){SKY.pal=this.value;saveSky();SKY.dirty=true;SFX.play('tick');});
+on('speed','input',function(){SKY.speed=+this.value;$('spdVal').textContent=SKY.speed+'×';saveSky();});
+on('timeScrub','input',function(){SKY.shift=+this.value;saveSky();SKY.dirty=true;});
+[['lCon','con'],['lConName','conName'],['lEcl','ecl'],['lPlanets','planets'],['lGrid','grid'],['lMW','mw'],['lHorizon','horizon']].forEach(function(p){
+ on(p[0],'change',function(){SKY[p[1]]=this.checked;saveSky();SKY.dirty=true;SFX.play('tick');});});
+Array.prototype.forEach.call(document.querySelectorAll('[data-step]'),function(b){
+ b.addEventListener('click',function(){SKY.shift=clamp(SKY.shift+ +b.dataset.step,-720,720);$('timeScrub').value=Math.round(SKY.shift);saveSky();SKY.dirty=true;SFX.play('tick');});});
+on('playBtn','click',function(){SKY.playing=!SKY.playing;$('icoPlay').hidden=SKY.playing;$('icoPause').hidden=!SKY.playing;
+ this.setAttribute('aria-pressed',String(SKY.playing));SFX.play(SKY.playing?'soft':'tick');toast(SKY.playing?'время запущено':'время остановлено');});
+on('skyNow','click',function(){var n=new Date(),nj=jd(n.getFullYear(),n.getMonth()+1,n.getDate(),n.getHours()+n.getMinutes()/60+n.getTimezoneOffset()/60);
+ SKY.shift=clamp(Math.round((nj-natalJD())*1440),-720,720);$('timeScrub').value=SKY.shift;saveSky();SKY.dirty=true;SFX.play('soft');
+ toast(Math.abs((nj-natalJD())*1440)>720?'«сейчас» дальше ±12 ч от рождения — показано ближайшее окно':'небо на сейчас');});
+on('skyBirth','click',function(){SKY.shift=0;$('timeScrub').value=0;SKY.playing=false;syncSkyInputs();saveSky();SKY.dirty=true;SFX.play('soft');toast('момент рождения');});
+on('skyReset','click',function(){var keep={lat:SKY.lat,lon:SKY.lon,city:SKY.city};
+ SKY=Object.assign(SKY,SDEF,keep,{dirty:true,panX:0,panY:0,pick:null,hover:null});saveSky();syncSkyInputs();showPick(null);SFX.ambience(false);SFX.play('soft');toast('пульт сброшен');});
+on('skyRand','click',function(){var c=CITIES[Math.floor(Math.random()*CITIES.length)];
+ SKY.city=c[0];SKY.lat=c[1];SKY.lon=c[2];SKY.shift=Math.round((Math.random()*2-1)*720);
+ SKY.pal=['night','atlas','neon','infra'][Math.floor(Math.random()*4)];
+ SKY.mag=+(2+Math.random()*3).toFixed(1);SKY.zoom=+(0.8+Math.random()*1.4).toFixed(2);
+ saveSky();syncSkyInputs();SFX.play('bell');toast('случайное небо: '+c[0]);});
+on('skyPng','click',function(){try{drawSky();downloadData('star-map.png',skyC.toDataURL('image/png'));SFX.play('bell');toast('карта неба сохранена','ok');}catch(e){toast('не удалось сохранить png','bad');}});
+on('ambience','change',function(){SKY.ambience=this.checked;saveSky();SFX.ensure();SFX.ambience(this.checked);if(this.checked&&!sound)toast('звук заглушен сверху — включите его','warn');});
+on('ambVol','input',function(){SKY.ambVol=+this.value;$('ambVal').textContent=SKY.ambVol.toFixed(2);SFX.ambVol=SKY.ambVol;saveSky();if(SKY.ambience)SFX.ambience(true);});
+/* озвучка */
+on('voiceBtn','click',function(){Voice.toggle();});
+on('voiceCfgBtn','click',function(){var p=$('voicePanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){Voice.stat();SFX.play('tick');}});
+on('voiceClose','click',function(){$('voicePanel').hidden=true;$('voiceCfgBtn').setAttribute('aria-expanded','false');});
+on('voiceTest','click',function(){Voice.warm();Voice.stat();
+ if(!voiceOn){voiceOn=true;saveVoice();Voice.sync();Voice.chip();}
+ speak('Проверка голоса. Звёздная карта строится по реальным координатам звёзд и планет.',{priority:'high'});
+ setTimeout(function(){if(!Voice.busy&&!Voice.q.length)toast('если тишины не нарушилась — выберите другой голос в списке','warn');},1200);});
+on('voiceStop','click',function(){Voice.stop();});
+on('capStop','click',function(){Voice.stop();});
+/* сервис */
+on('dlOffline','click',function(){var h=PRISTINE;
+ if(Fav.data)h=h.replace(/src="favicon\.ico"/g,'src="'+Fav.data+'"').replace(/href="favicon\.ico"/g,'href="'+Fav.data+'"');
+ download('anti-ai-astrology-offline.html',new Blob([h],{type:'text/html;charset=utf-8'}));
+ toast(Fav.data?'портативная копия с вшитым логотипом, без ваших данных':'копия сохранена; логотип не вшит — выберите favicon и повторите','ok');});
+on('dlAssets','click',function(){if(!Fav.data){needFav();return;}toast('готовлю 4 png — разрешите несколько загрузок','warn');
+ drawOg(function(u){downloadData('og-image.png',u);});
+ setTimeout(function(){drawFav(180,function(u){downloadData('apple-touch-icon-180.png',u);});},600);
+ setTimeout(function(){drawFav(192,function(u){downloadData('icon-192.png',u);});},1200);
+ setTimeout(function(){drawFav(512,function(u){downloadData('icon-512.png',u);});},1800);});
+on('dlOg','click',function(){drawOg(function(u){downloadData('og-image.png',u);toast('og-image сохранён','ok');});});
+on('dl180','click',function(){drawFav(180,function(u){downloadData('apple-touch-icon-180.png',u);toast('png 180 сохранён','ok');});});
+on('dl192','click',function(){drawFav(192,function(u){downloadData('icon-192.png',u);toast('png 192 сохранён','ok');});});
+on('dl512','click',function(){drawFav(512,function(u){downloadData('icon-512.png',u);toast('png 512 сохранён','ok');});});
+on('prevOg','click',function(){drawOg(function(u){$('ogPrev').src=u;$('ogPrev').style.display='block';toast('предпросмотр готов','ok');});});
+on('assetFile','change',function(){var f=this.files&&this.files[0];if(!f)return;var fr=new FileReader();
+ fr.onload=function(){setFav(fr.result);$('logoImg').src=fr.result;$('logoW').classList.remove('noimg');toast('логотип загружен','ok');SFX.play('soft');};
+ fr.onerror=function(){toast('не удалось прочитать файл','bad');};fr.readAsDataURL(f);});
+window.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){if(!$('modal').hidden){closeM(false);return;}
+  if(!$('voicePanel').hidden){$('voicePanel').hidden=true;$('voiceCfgBtn').setAttribute('aria-expanded','false');return;}
+  Voice.stop();return;}
+ if(e.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
+ if(e.key===' '){e.preventDefault();$('playBtn').click();}
+ if(e.key==='ArrowLeft'){SKY.shift=clamp(SKY.shift-10,-720,720);$('timeScrub').value=Math.round(SKY.shift);SKY.dirty=true;saveSky();}
+ if(e.key==='ArrowRight'){SKY.shift=clamp(SKY.shift+10,-720,720);$('timeScrub').value=Math.round(SKY.shift);SKY.dirty=true;saveSky();}});
+var rzT=null;
+window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){skyResize();},120);});
+window.addEventListener('scroll',function(){navSpy();},{passive:true});
+
+/* ================= старт ================= */
+try{BG.init();}catch(e){console.error('bg',e);}
+try{syncInputs();syncSkyInputs();}catch(e){console.error('sync',e);}
+try{render();}catch(e){console.error('render',e);}
+try{renderFilters();renderRef();}catch(e){console.error('ref',e);}
+try{renderTables();}catch(e){console.error('tables',e);}
+try{renderHist();}catch(e){console.error('hist',e);}
+try{syncSnd();}catch(e){console.error('snd',e);}
+try{applyTheme();}catch(e){console.error('theme',e);}
+try{Voice.init();}catch(e){console.error('voice',e);}
+try{skyResize();skyLoop();}catch(e){console.error('sky',e);}
+try{observeReveals();navSpy();}catch(e){console.error('reveal',e);}
+try{loadFav();}catch(e){console.error('fav',e);}
+})();
+</script>
+</body>
+</html>
